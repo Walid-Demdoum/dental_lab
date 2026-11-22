@@ -25,16 +25,14 @@
                 <t t-set="ncols" t-value="5 if show_tax else 4"/>
                 <t t-set="patient" t-value="o._get_dental_report_patient()"/>
 
-                <div class="article dl_inv"
-                     t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
-                     t-att-data-oe-lang="o.env.context.get('lang')">
+                <div class="article dl_inv" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" t-att-data-oe-lang="o.env.context.get('lang')">
                     <style>
+                        .header-logo {max-height:18mm; max-width:55mm; margin:5px 0 3px 5px;}
                         .dl_inv { font-size: 9pt; line-height: 1.3; color: #222; }
                         .dl_inv table { width: 100%; border-collapse: collapse; }
                         .dl_inv td, .dl_inv th { vertical-align: top; }
                         .dl_inv .dl_band { height: 5px; background: <t t-out="accent"/>; margin-bottom: 8px; }
                         .dl_inv .dl_title { font-size: 20pt; font-weight: bold; letter-spacing: 1px; color: <t t-out="accent"/>; margin: 0; line-height: 1.1; }
-                        .dl_inv .dl_number { font-size: 12pt; font-weight: bold; }
                         .dl_inv .dl_muted { color: #666; }
                         .dl_inv .dl_lbl { color: #777; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px; }
                         .dl_inv .dl_box { border: 1px solid #d5dbe0; border-radius: 4px; padding: 6px 9px; }
@@ -55,7 +53,7 @@
                         .dl_inv .dl_totals td { padding: 3px 8px; border-bottom: 1px solid #e4e8ec; }
                         .dl_inv .dl_totals tr.dl_grand td { background: <t t-out="accent"/>; color: #fff; font-weight: bold; font-size: 11pt; border: none; }
                         .dl_inv .dl_totals tr.dl_due td { font-weight: bold; border-bottom: 2px solid <t t-out="accent"/>; }
-                        .dl_inv .dl_paid { display: inline-block; border: 2px solid #2e7d32; color: #2e7d32; font-weight: bold; padding: 0 8px; border-radius: 3px; letter-spacing: 1px; }
+                        .dl_inv .dl_paid { display: inline-block; color: #2e7d32; font-weight: bold; padding: 0 8px; letter-spacing: 1px; }
                         .dl_inv .dl_foot_notes { margin-top: 12px; page-break-inside: avoid; }
                         .dl_foot_bar { border-top: 1px solid #d5dbe0; padding-top: 4px; font-size: 8pt; color: #777; }
                     </style>
@@ -65,26 +63,30 @@
                     <!-- Header: logo + company | title + number -->
                     <table>
                         <tr>
-                            <td style="width:55%;">
-                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
-                                     style="max-height:18mm; max-width:55mm; margin-bottom:3px;" alt="Logo"/>
-                                <div t-else="" style="font-size:14pt; font-weight:bold;" t-out="company.name"/>
-                                <div class="dl_muted" style="font-size:8pt;">
+                            <td style="width:20%;">
+                                <img class="header-logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                                <div class="dl_muted header-logo" style="font-size:8pt;" >
                                     <div t-if="company.logo" style="font-weight:bold; color:#222;" t-out="company.name"/>
-                                    <div t-field="company.partner_id"
-                                         t-options='{"widget": "contact", "fields": ["address", "phone", "email"], "no_marker": True}'/>
+                                    <div t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["address", "phone", "email"], "no_marker": True}'/>
                                     <div t-if="company.vat">Tax ID: <span t-field="company.vat"/></div>
                                     <div t-if="company.company_registry">Reg. No: <span t-field="company.company_registry"/></div>
                                 </div>
                             </td>
-                            <td style="width:45%; text-align:right;">
-                                <p class="dl_title">
-                                    <t t-if="o.move_type == 'out_refund'">CREDIT NOTE</t>
-                                    <t t-elif="o.state == 'cancel'">CANCELLED</t>
-                                    <t t-elif="o.state == 'draft'">DRAFT INVOICE</t>
-                                    <t t-else="">INVOICE</t>
-                                </p>
-                                <div class="dl_number" t-if="o.name and o.name != '/'" t-out="o.name"/>
+                            <td style="width:80%; text-align:center;vertical-align: middle; ">
+                                <h1 class="dl_title">
+                                    <t t-if="o.move_type == 'out_refund'">
+                                        CREDIT NOTE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                    </t>
+                                    <t t-elif="o.state == 'cancel'">
+                                        CANCELLED <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                    </t>
+                                    <t t-elif="o.state == 'draft'">
+                                        DRAFT INVOICE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                    </t>
+                                    <t t-else="">
+                                        INVOICE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                    </t>
+                                </h1>
                                 <div t-if="o.payment_state in ('paid', 'in_payment') and o.state == 'posted'" style="margin-top:4px;">
                                     <span class="dl_paid">PAID</span>
                                 </div>
