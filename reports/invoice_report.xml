@@ -39,14 +39,15 @@
                         .dl_inv .invoice_infos {margin:5px 0 3px 5px;}
                         .dl_inv .dl_box_title { color: <t t-out="accent"/>; font-size: 7.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 3px; }
                         .dl_inv .dl_meta td { padding: 1px 0;border:none; }
-                        .dl_inv .dl_lines { margin-top: 10px; }
+                        .dl_inv .dl_lines { margin-top: 10px; border:1px solid black;}
                         .dl_inv .dl_lines thead th { background: <t t-out="accent"/>; color: #fff; padding: 5px 6px; font-size: 8pt; text-transform: uppercase; letter-spacing: .4px; }
                         .dl_inv .dl_lines tbody td { padding: 4px 6px; border-bottom: 1px solid #e4e8ec; }
                         .dl_inv .dl_lines tr { page-break-inside: avoid; }
-                        .dl_inv .dl_lines tr.dl_zebra td { background: #f7f9fa; }
+                        .dl_inv .dl_lines tr.dl_zebra td { background: #f7f9fa;border-bottom:1px solid black;}
+                        .dl_inv .dl_lines tr.td_boxed td { border:1px solid black; }
                         .dl_inv .dl_lines tr.dl_section td { background: #e9eef2; box-shadow: inset 6px 0 0 <t t-out="accent"/>; font-weight: bold; padding: 5px 8px; border-bottom: none; }
                         .dl_inv .dl_lines tr.dl_note td { font-style: italic; color: #555; padding: 3px 8px 3px 14px; }
-                        .dl_inv .dl_lines tr.dl_subtotal td { text-align: right; font-weight: bold; background: #f1f4f6; border-bottom: 2px solid #c9d2d9; }
+                        .dl_inv .dl_lines tr.dl_subtotal td { text-align: right; font-weight: bold; background: #f1f4f6; border-bottom: 1px solid black; }
                         .dl_inv .dl_r { text-align: right; white-space: nowrap; }
                         .dl_inv .dl_c { text-align: center; white-space: nowrap; }
                         .dl_inv .dl_small { font-size: 7.5pt; color: #777; }
@@ -152,7 +153,7 @@
                                         <td t-att-colspan="ncols"><span t-field="l.name"/></td>
                                     </tr>
                                     <t t-else="">
-                                        <tr t-att-class="'dl_zebra' if l_index % 2 else ''">
+                                        <tr t-att-class="'dl_zebra td_boxed' if l_index % 2 else 'td_boxed'">
                                             <td>
                                                 <span t-field="l.name"/>
                                             </td>

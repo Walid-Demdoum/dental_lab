@@ -6,6 +6,11 @@ class AccountMove(models.Model):
 
     work_order_ids = fields.One2many('dental.lab.order', 'invoice_id', string="Dental orders")
 
+    def action_print_pdf(self):
+        self.ensure_one()
+        report_action = self.env.ref('dental_lab.action_report_dental_lab_invoice').report_action(self)
+
+        return self._get_action_with_base_document_layout_configurator(report_action)
 
     def _get_dental_report_patient(self):
         """Patient name when the invoice covers exactly one work order."""
