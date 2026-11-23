@@ -27,11 +27,21 @@
 
                 <div class="article dl_inv" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" t-att-data-oe-lang="o.env.context.get('lang')">
                     <style>
-                        .dl_inv .header-logo {max-height:18mm; max-width:55mm; margin:5px 0 0 8px;}
                         .dl_inv { font-size: 9pt; line-height: 1.3; color: #222; }
+
+                        .dl_inv .dl_header {width: 100%;margin: 0 0 6px;border-collapse: collapse;}
+                        .dl_inv .dl_header td {vertical-align: middle;padding: 2px 5px;}
+                        .dl_inv .dl_company {width: 25%;border-right: 1px solid black;padding-left: 0 !important;}
+                        .dl_inv .dl_company_logo {max-width: 22mm;max-height: 14mm;margin: 5px;vertical-align: middle;}
+                        .dl_inv .dl_company_info {display: inline-block;vertical-align: middle;max-width: 34mm;font-size: 5pt;line-height: 1.25;color: #666;}
+                        .dl_inv .dl_company_name {font-size: 8pt;font-weight: bold;color: #222;margin-bottom: 2px;}
+                        .dl_inv .dl_header_title {width: 75%;text-align: center;padding-left: 12px !important;}
+                        .dl_inv .dl_title {font-size: 17pt;font-weight: bold;letter-spacing: .7px;line-height: 1.15;margin: 0;color: #222;}
+                        .dl_inv .dl_paid {display: inline-block;color: #2e7d32;background: #e8f5e9;font-size: 7pt;font-weight: bold;padding: 2px 9px;border-radius: 10px;letter-spacing: .7px;margin-top: 5px;}
+                        
                         .dl_inv table { width: 100%; border-collapse: collapse; }
                         .dl_inv td, .dl_inv th { vertical-align: top; }
-                        .dl_inv .dl_band { height: 5px; background: <t t-out="accent"/>; margin-bottom: 8px; }
+                        .dl_inv .dl_band { height: 3px; background: <t t-out="accent"/>; margin-bottom: 6px; }
                         .dl_inv .dl_title { font-size: 20pt; font-weight: bold; letter-spacing: 1px; margin: 0; line-height: 1.1; }
                         .dl_inv .dl_muted { color: #666; }
                         .dl_inv .dl_lbl { color: #777; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px; }
@@ -63,17 +73,22 @@
                     <div class="dl_band"/>
 
                     <!-- Header: logo + company | title + number -->
-                    <table>
+                    <table class="dl_header">
                         <tr>
-                            <td style="width:25%;vertical-align: middle;">
-                                <img class="header-logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
-                                <div class="dl_muted header-logo" style="font-size:8pt;" >
-                                    <div t-if="company.logo" style="font-weight:bold; color:#222;" t-out="company.name"/>
+                            <!-- Company information -->
+                            <td class="dl_company">
+                                <t t-if="company.logo">
+                                    <img class="dl_company_logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                                </t>
+                                <div class="dl_company_info">
+                                    <div class="dl_company_name" t-out="company.name"/>
                                     <div t-field="company.partner_id" t-options='{"widget": "contact", "fields": ["address", "phone", "email"], "no_marker": True}'/>
-                                    <div t-if="company.company_registry">Reg. No: <span t-field="company.company_registry"/></div>
+                                    <div t-if="company.company_registry">
+                                        Reg. No: <span t-field="company.company_registry"/>
+                                    </div>
                                 </div>
                             </td>
-                            <td style="width:75%; text-align:center;vertical-align: middle; ">
+                            <td class="dl_header_title">
                                 <h1 class="dl_title">
                                     <t t-if="o.move_type == 'out_refund'">
                                         CREDIT NOTE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
@@ -88,7 +103,7 @@
                                         INVOICE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
                                     </t>
                                 </h1>
-                                <div t-if="o.payment_state in ('paid', 'in_payment') and o.state == 'posted'" style="margin-top:4px;">
+                                <div t-if="o.payment_state in ('paid', 'in_payment') and o.state == 'posted'">
                                     <span class="dl_paid">PAID</span>
                                 </div>
                             </td>
