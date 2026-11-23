@@ -45,16 +45,16 @@
                         .dl_inv .dl_lines tr { page-break-inside: avoid; }
                         .dl_inv .dl_lines tr.dl_zebra td { background: #f7f9fa;border-bottom:1px solid black;}
                         .dl_inv .dl_lines tr.td_boxed td { border:1px solid black; }
-                        .dl_inv .dl_lines tr.dl_section td { background: #e9eef2; box-shadow: inset 6px 0 0 <t t-out="accent"/>; font-weight: bold; padding: 5px 8px; border-bottom: none; }
+                        .dl_inv .dl_lines tr.dl_section td { background: #ddfcff; box-shadow: inset 6px 0 0 <t t-out="accent"/>; font-weight: bold; padding: 5px 8px; border-bottom: none; }
                         .dl_inv .dl_lines tr.dl_note td { font-style: italic; color: #555; padding: 3px 8px 3px 14px; }
                         .dl_inv .dl_lines tr.dl_subtotal td { text-align: right; font-weight: bold; background: #f1f4f6; border-bottom: 1px solid black; }
                         .dl_inv .dl_r { text-align: right; white-space: nowrap; }
                         .dl_inv .dl_c { text-align: center; white-space: nowrap; }
                         .dl_inv .dl_small { font-size: 7.5pt; color: #777; }
                         .dl_inv .dl_totals { width: 46%; margin-left: 54%; margin-top: 10px; page-break-inside: avoid; }
-                        .dl_inv .dl_totals td { padding: 3px 8px; border-bottom: 1px solid #e4e8ec; }
-                        .dl_inv .dl_totals tr.dl_grand td { background: <t t-out="accent"/>; color: #fff; font-weight: bold; font-size: 11pt; border: none; }
-                        .dl_inv .dl_totals tr.dl_due td { font-weight: bold; border-bottom: 2px solid <t t-out="accent"/>; }
+                        .dl_inv .dl_totals td { padding: 3px 8px; border: 1px solid black !important; }
+                        .dl_inv .dl_totals tr.dl_grand td { background: none !important;font-weight: bold; font-size: 11pt; border: 1px solid black !important; }
+                        .dl_inv .dl_totals tr.dl_due td { font-weight: bold; border: 1px solid black !important; }
                         .dl_inv .dl_paid { display: inline-block; color: #2e7d32; font-weight: bold; padding: 0 8px; letter-spacing: 1px; }
                         .dl_inv .dl_foot_notes { margin-top: 12px; page-break-inside: avoid; }
                         .dl_foot_bar { border-top: 1px solid #d5dbe0; padding-top: 4px; font-size: 8pt; color: #777; }
@@ -172,7 +172,7 @@
                                         </tr>
                                     </t>
                                 </t>
-                                <tr t-if="grouped and b['section']" class="dl_subtotal">
+                                <tr t-if="grouped and b['section']" class="dl_subtotal td_boxed">
                                     <td t-att-colspan="ncols - 1">Subtotal</td>
                                     <td class="dl_r">
                                         <span t-out="b['subtotal']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
@@ -196,7 +196,7 @@
                             <td>Total</td>
                             <td class="dl_r"><span t-field="o.amount_total"/></td>
                         </tr>
-                        <tr t-if="o.state == 'posted' and o.amount_residual != o.amount_total" class="dl_due">
+                        <tr class="dl_due">
                             <td>Amount due</td>
                             <td class="dl_r"><span t-field="o.amount_residual"/></td>
                         </tr>
