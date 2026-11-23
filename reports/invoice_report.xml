@@ -57,7 +57,7 @@
                         .dl_inv .dl_totals tr.dl_due td { font-weight: bold; border: 1px solid black !important; }
                         .dl_inv .dl_paid { display: inline-block; color: #2e7d32; font-weight: bold; padding: 0 8px; letter-spacing: 1px; }
                         .dl_inv .dl_foot_notes { margin-top: 12px; page-break-inside: avoid; }
-                        .dl_foot_bar { border-top: 1px solid #d5dbe0; padding-top: 4px; font-size: 8pt; color: #777; }
+                        .dl_foot_bar { padding-top: 4px; font-size: 8pt; color: #777; }
                     </style>
 
                     <div class="dl_band"/>
@@ -201,29 +201,19 @@
                             <td class="dl_r"><span t-field="o.amount_residual"/></td>
                         </tr>
                     </table>
-
-                    <!-- Payment info + notes -->
-                    <div class="dl_foot_notes"
-                         t-if="o.payment_reference or o.partner_bank_id or o.invoice_payment_term_id.note or not is_html_empty(o.narration)">
-                        <div class="dl_box">
-                            <div class="dl_box_title">Payment &amp; notes</div>
-                            <div t-if="o.payment_reference">Payment reference: <strong t-field="o.payment_reference"/></div>
-                            <div t-if="o.partner_bank_id">Bank account: <span t-field="o.partner_bank_id.acc_number"/></div>
-                            <div t-if="o.invoice_payment_term_id.note" t-field="o.invoice_payment_term_id.note"/>
-                            <div t-if="not is_html_empty(o.narration)" t-field="o.narration"/>
-                        </div>
+                    <div class="text-end mb-2">
+                        <p class="lh-sm" >
+                            Total amount in words: <br/>
+                            <small class="text-muted lh-sm"><span t-field="o.amount_total_words"/></small>
+                        </p>
                     </div>
                 </div>
+               
 
                 <!-- Footer: page counter on every page -->
                 <div class="footer">
-                    <div class="dl_foot_bar">
-                        <table>
-                            <tr>
-                                <td style="text-align:left;"><span t-out="company.name"/></td>
-                                <td style="text-align:right;">Page <span class="page"/> / <span class="topage"/></td>
-                            </tr>
-                        </table>
+                    <div class="dl_foot_bar" style="float:right;">
+                        Page <span class="page"/> / <span class="topage"/>
                     </div>
                 </div>
             </t>
