@@ -111,36 +111,35 @@
                     </table>
 
                     <!-- Customer + invoice details -->
-                    <table style="margin-top:10px;">
-                        <tr>
-                            <td style="width:25%; padding-right:6px;">
-                                <div class="customer_infos" style="min-height:24mm;">
-                                    <div class="dl_box_title">Billed to</div>
-                                    <div t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["name", "address", "phone"], "no_marker": True}'/>
-                                </div>
-                            </td>
-                            <td style="width:75%; padding-left:6px;">
-                                <div class="invoice_infos" style="min-height:24mm;">
-                                    <div class="dl_box_title">Details</div>
-                                    <div t-if="o.invoice_date">
-                                        <strong>Invoice date : </strong><span t-field="o.invoice_date"/>
-                                    </div>
-                                    <div t-if="o.invoice_date_due and o.move_type == 'out_invoice'">
-                                        <strong>Due date : </strong><span t-field="o.invoice_date_due"/>
-                                    </div>
-                                    <div>
-                                        <strong>Total amount : </strong><span t-field="o.amount_total"/>
-                                    </div>
-                                    <div t-if="o.invoice_payment_term_id">
-                                        <strong>Terms : </strong><span t-field="o.invoice_payment_term_id.name"/>
-                                    </div>
-                                    <div t-if="o.payment_state == 'paid' and o.state == 'posted'">
-                                        <strong>Payment state : </strong> Paid
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    </table>
+                    <div id="informations" class="row mb-4 mt-4" t-if="o.invoice_date or (o.invoice_date_due and o.move_type == 'out_invoice' and o.state == 'posted') or o.delivery_date or o.invoice_origin or o.partner_id.ref or o.ref or o.invoice_incoterm_id">
+                        <div class="col" t-if="o.partner_id" name="partner_id">
+                            <strong>Partner:</strong>
+                            <div t-field="o.partner_id"/>
+                        </div>
+                        <div class="col" t-if="o.invoice_date" name="invoice_date">
+                            <t t-if="o.move_type == 'out_invoice'"><strong>Invoice Date:</strong></t>
+                            <t t-elif="o.move_type == 'out_refund'"><strong>Credit Note Date:</strong></t>
+                            <t t-elif="o.move_type == 'out_receipt'"><strong>Receipt Date:</strong></t>
+                            <t t-else=""><strong>Date:</strong></t>
+                            <div t-field="o.invoice_date"/>
+                        </div>
+                        <div class="col" t-if="o.invoice_date_due and o.move_type == 'out_invoice' and o.state == 'posted'" name="due_date">
+                            <strong>Due Date</strong>
+                            <div t-field="o.invoice_date_due"/>
+                        </div>
+                        <div class="col" t-if="o.delivery_date" name="delivery_date">
+                            <strong>Delivery Date</strong>
+                            <div t-field="o.delivery_date"/>
+                        </div>
+                        <div class="col" t-if="o.partner_id.ref" name="customer_code">
+                            <strong>Customer Code</strong>
+                            <div t-field="o.partner_id.ref"/>
+                        </div>
+                        <div class="col" t-if="o.ref" name="reference">
+                            <strong>Reference</strong>
+                            <div t-field="o.ref"/>
+                        </div>
+                    </div>
 
                     <!-- Lines -->
                     <table class="dl_lines">
