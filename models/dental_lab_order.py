@@ -58,7 +58,7 @@ class DentalLabOrder(models.Model):
     price_total_pmma = fields.Monetary(string="Pmma lines total",compute="_compute_amounts",store=True,groups="dental_lab.group_dental_lab_manager")
     total_wo_price = fields.Monetary(string="Subtotal",compute="_compute_amounts",store=True,groups="dental_lab.group_dental_lab_manager")
 
-    invoice_id = fields.Many2one('account.move',string="Invoices")
+    invoice_id = fields.Many2one('account.move',string="Invoices",copy=False)
     barcode = fields.Char(string="Barcode", copy=False, readonly=True, index=True)
     barcode_image = fields.Binary(string="Barcode Image", compute='_compute_barcode_image')
 
@@ -282,6 +282,7 @@ class DentalLabOrder(models.Model):
             'currency_id': orders.currency_id.id,
             'company_id': orders.company_id.id,
             'invoice_origin': ", ".join(orders.mapped('name')),
+            'is_grouped_invoice':True,
             'invoice_line_ids': lines,
         })
         orders.invoice_id = invoice

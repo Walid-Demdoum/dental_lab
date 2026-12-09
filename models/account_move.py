@@ -5,6 +5,7 @@ class AccountMove(models.Model):
     _inherit = 'account.move'
 
     work_order_ids = fields.One2many('dental.lab.order', 'invoice_id', string="Dental orders")
+    is_grouped_invoice = fields.Boolean(string="Grouped invoice",default=False,readonly=True)
 
     def action_print_pdf(self):
         self.ensure_one()
