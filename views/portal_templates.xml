@@ -39,7 +39,7 @@
     <!-- ===================================================================== -->
     <!-- Portal home tile                                                      -->
     <!-- ===================================================================== -->
-    <template id="portal_my_home_dental_order" name="Show Dental Orders on Home" customize_show="True" inherit_id="portal.portal_my_home" priority="50">
+    <template id="portal_my_home_dental_order" name="Show Dental Orders on Home" customize_show="True" inherit_id="portal.portal_my_home" priority="1">
         <div id="portal_client_category" position="inside">
             <t t-call="portal.portal_docs_entry">
                 <t t-set="icon" t-value="'/dental_lab/static/src/img/tooth.svg'"/>
