@@ -79,6 +79,16 @@
     </template>
 
     <!-- ===================================================================== -->
+    <!-- Breadcrumb entry for the work orders list (like Invoices & Bills)     -->
+    <!-- ===================================================================== -->
+    <template id="portal_my_home_menu_dental_order" name="Portal layout: work orders menu entry"
+              inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'dental_order'" class="breadcrumb-item active" aria-current="page">Work Orders</li>
+        </xpath>
+    </template>
+
+    <!-- ===================================================================== -->
     <!-- List view                                                             -->
     <!-- ===================================================================== -->
     <template id="portal_my_dental_orders" name="My Dental Work Orders">
