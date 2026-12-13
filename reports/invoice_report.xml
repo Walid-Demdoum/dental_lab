@@ -224,8 +224,7 @@
                 </div>
                
 
-                <!-- Footer: page counter on every page -->
-                <div class="footer">
+                <div class="footer" t-if="report_type == 'pdf'">
                     <div class="dl_foot_bar" style="float:right;">
                         Page <span class="page"/> / <span class="topage"/>
                     </div>
