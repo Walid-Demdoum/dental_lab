@@ -28,46 +28,74 @@
                 <t t-set="title">Work Orders</t>
             </t>
 
-            <div class="mb-3">
-                <a href="/my/dental-orders/new" class="btn btn-primary">
-                    <i class="fa fa-plus"/> Create
+            <div class="o_dl_hero">
+                <div>
+                    <h2 class="o_dl_hero_title">Work Orders</h2>
+                    <p class="o_dl_hero_sub">Create and track your prosthetic work orders.</p>
+                </div>
+                <a href="/my/dental-orders/new" class="btn btn-primary o_dl_btn_create">
+                    <i class="fa fa-plus me-1"/> New work order
                 </a>
             </div>
 
-            <t t-if="not orders">
-                <p class="alert alert-warning">There are no dental work orders yet.</p>
-            </t>
-            <t t-if="orders" t-call="portal.portal_table">
-                <thead>
-                    <tr class="active">
-                        <th>Work order</th>
-                        <th>Reference</th>
-                        <th>Patient</th>
-                        <th>Order Date</th>
-                        <th>Price</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr t-foreach="orders" t-as="order">
-                        <td>
-                            <a t-attf-href="/my/dental-orders/#{order.id}">
-                                <span t-field="order.name"/>
-                            </a>
-                        </td>
-                        <td><span t-field="order.ref"/></td>
-                        <td><span t-field="order.patient_name"/></td>
-                        <td><span t-field="order.date_order"/></td>
-                        <td><span t-field="order.total_wo_price" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></td>
-                        <td>
-                            <span t-field="order.state" t-attf-class="badge #{'text-bg-success' if order.state == 'done' else ('text-bg-warning' if order.state == 'in_progress' else 'text-bg-secondary')}"/>
-                            <a t-if="order.state == 'draft'" t-attf-href="/my/dental-orders/#{order.id}/edit" class="ms-2" title="Edit">
-                                <i class="fa fa-pencil"/>
-                            </a>
-                        </td>
-                    </tr>
-                </tbody>
-            </t>
+            <div t-if="not orders" class="o_dl_empty">
+                <img src="/dental_lab/static/src/img/tooth.svg" alt="" width="56" height="56"/>
+                <h5>No work orders yet</h5>
+                <p class="text-muted">Create your first work order to get started.</p>
+                <a href="/my/dental-orders/new" class="btn btn-primary">Create a work order</a>
+            </div>
+
+            <div t-if="orders" class="o_dl_card o_dl_list_card">
+                <div class="o_dl_list_wrapper">
+                    <table class="o_dl_orders_table">
+                        <thead>
+                            <tr>
+                                <th>Work order</th>
+                                <th>Reference</th>
+                                <th>Patient</th>
+                                <th>Order Date</th>
+                                <th class="o_dl_col_num">Price</th>
+                                <th class="o_dl_col_center">Status</th>
+                                <th/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="orders" t-as="order">
+                                <td>
+                                    <a class="o_dl_order_link" t-attf-href="/my/dental-orders/#{order.id}">
+                                        <span t-field="order.name"/>
+                                    </a>
+                                    <span t-if="order.priority == '1'" class="o_dl_urgent" title="Urgent">
+                                        <i class="fa fa-bolt"/>
+                                    </span>
+                                </td>
+                                <td><span t-field="order.ref"/></td>
+                                <td><span t-field="order.patient_name"/></td>
+                                <td><span t-field="order.date_order"/></td>
+                                <td class="o_dl_col_num">
+                                    <span t-field="order.total_wo_price" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                </td>
+                                <td class="o_dl_col_center">
+                                    <span t-attf-class="o_dl_pill o_dl_pill_#{order.state}">
+                                        <span t-field="order.state"/>
+                                    </span>
+                                </td>
+                                <td class="o_dl_col_actions">
+                                    <a t-if="order.state == 'draft'" t-attf-href="/my/dental-orders/#{order.id}/edit" class="o_dl_icon_btn" title="Edit">
+                                        <i class="fa fa-pencil"/>
+                                    </a>
+                                    <a t-attf-href="/my/dental-orders/#{order.id}" class="o_dl_icon_btn" title="Open">
+                                        <i class="fa fa-angle-right"/>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div t-if="pager" class="o_portal_pager d-flex justify-content-center mt-3">
+                <t t-call="portal.pager"/>
+            </div>
         </t>
     </template>
 
@@ -96,10 +124,11 @@
     <!-- ===================================================================== -->
     <template id="portal_dental_statusbar" name="Dental Work Order: Status Bar">
         <t t-set="dl_state" t-value="order.state if order else 'draft'"/>
+        <t t-set="dl_rank" t-value="{'draft': 0, 'in_progress': 1, 'done': 2, 'cancel': 2}.get(dl_state, 0)"/>
         <div class="o_dl_statusbar_status" role="group">
-            <span t-attf-class="o_dl_arrow #{'is-current' if dl_state == 'draft' else ''}">New</span>
-            <span t-attf-class="o_dl_arrow #{'is-current' if dl_state == 'in_progress' else ''}">In Progress</span>
-            <span t-attf-class="o_dl_arrow #{'is-current' if dl_state == 'done' else ''}">Done</span>
+            <span t-attf-class="o_dl_arrow #{'is-current' if dl_rank == 0 else 'is-done'}">New</span>
+            <span t-attf-class="o_dl_arrow #{'is-current' if dl_rank == 1 else ('is-done' if dl_rank &gt; 1 else '')}">In Progress</span>
+            <span t-if="dl_state != 'cancel'" t-attf-class="o_dl_arrow #{'is-current is-final' if dl_rank == 2 else ''}">Done</span>
             <span t-if="dl_state == 'cancel'" class="o_dl_arrow is-current is-cancel">Cancelled</span>
         </div>
     </template>
@@ -118,7 +147,7 @@
             </h1>
         </div>
 
-        <div class="o_dl_group">
+        <div class="o_dl_group o_dl_card">
             <!-- Left group -->
             <div class="o_dl_inner_group">
                 <label class="o_form_label" for="patient_name">Patient Name(*)</label>
@@ -143,7 +172,7 @@
             </div>
         </div>
 
-        <div class="o_dl_group o_dl_group_single">
+        <div class="o_dl_group o_dl_group_single o_dl_card">
             <div class="o_dl_inner_group o_dl_inner_group_wide">
                 <label class="o_form_label" for="notes">Instructions / Notes</label>
                 <textarea class="o_dl_input" id="notes" name="notes" rows="4"><t t-out="fv.get('notes', order.notes if order else '')"/></textarea>
@@ -304,7 +333,7 @@
             <div class="o_dl_form_content">
                 <t t-call="dental_lab.portal_dental_order_form_fields"/>
 
-                <div class="o_dl_notebook">
+                <div class="o_dl_notebook o_dl_card">
                     <ul class="nav o_dl_notebook_tabs">
                         <li class="nav-item"><span class="nav-link active">Work Lines</span></li>
                     </ul>
@@ -365,10 +394,13 @@
 
                 <div class="o_dl_form_content">
                     <div class="oe_title mb-3">
-                        <h1 class="o_dl_title"><span t-field="order.name"/></h1>
+                        <h1 class="o_dl_title">
+                            <span t-field="order.name"/>
+                            <span t-if="order.priority == '1'" class="o_dl_pill o_dl_pill_urgent ms-2"><i class="fa fa-bolt me-1"/>Urgent</span>
+                        </h1>
                     </div>
 
-                    <div class="o_dl_group">
+                    <div class="o_dl_group o_dl_card">
                         <div class="o_dl_inner_group">
                             <span class="o_form_label">Patient Name</span>
                             <div class="o_dl_value"><span t-field="order.patient_name"/></div>
@@ -396,7 +428,7 @@
                         </div>
                     </div>
 
-                    <div class="o_dl_group o_dl_group_single">
+                    <div class="o_dl_group o_dl_group_single o_dl_card">
                         <div class="o_dl_inner_group o_dl_inner_group_wide">
                             <span class="o_form_label">Instructions / Notes</span>
                             <div class="o_dl_value"><span t-field="order.notes"/></div>
@@ -404,7 +436,7 @@
                     </div>
 
                     <t t-set="show_pmma" t-value="order.state in ('in_progress', 'done', 'cancel') and order.pmma_line_ids"/>
-                    <div class="o_dl_notebook">
+                    <div class="o_dl_notebook o_dl_card">
                         <ul class="nav o_dl_notebook_tabs flex-row flex-nowrap" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <a class="nav-link active" data-bs-toggle="tab" href="#dl-tab-lines" role="tab"
@@ -479,7 +511,7 @@
                                                 </td>
                                                 <td class="o_dl_col_center">
                                                     <span t-field="pmma.state"
-                                                        t-attf-class="badge #{'text-bg-success' if pmma.state == 'validated' else ('text-bg-danger' if pmma.state == 'failed' else 'text-bg-secondary')}"/>
+                                                        t-attf-class="o_dl_pill o_dl_pill_#{pmma.state}"/>
                                                 </td>
                                                 <td class="o_dl_col_num">
                                                     <span t-field="pmma.unit_price" t-options="{'widget': 'monetary', 'display_currency': pmma.currency_id}"/>
@@ -494,8 +526,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="o_dl_group o_dl_group_single">
-                        <div class="o_dl_inner_group o_dl_inner_group_wide ms-auto" style="max-width: 320px;">
+                    <div class="o_dl_group o_dl_group_single o_dl_totals">
+                        <div class="o_dl_inner_group o_dl_inner_group_wide">
                             <span class="o_form_label">Elements Total</span>
                             <div class="o_dl_value text-end">
                                 <span t-field="order.price_total_wol" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>

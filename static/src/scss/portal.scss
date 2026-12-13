@@ -1,142 +1,285 @@
 // ---------------------------------------------------------------------------
-// Dental Lab portal: Odoo 18 backend-like form
+// Dental Lab portal: modern card-based design (Odoo 18)
 // NOTE: do not add transform / z-index / overflow to .o_dl_form_view or its
-// ancestors up to the sheet: the odontogram modal lives inside them and its
-// backdrop is appended to <body>.
+// ancestors: the odontogram modal lives inside them and its backdrop is
+// appended to <body>.
 // ---------------------------------------------------------------------------
 
-.o_dl_form_view {
-    --dl-primary: var(--bs-primary, #714b67);
-    --dl-border: #c2c4c7;
-    --dl-bg: #f9fafb;
-    --dl-muted: #6c757d;
+$dl-radius: .875rem;
+$dl-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 16px rgba(16, 24, 40, .06);
 
-    background: #fff;
-    border: 1px solid var(--dl-border);
-    border-radius: .5rem;
-    margin: 1rem 0 2rem;
+.o_dl_form_view,
+.o_dl_hero,
+.o_dl_list_card,
+.o_dl_empty {
+    --dl-primary: var(--bs-primary, #714b67);
+    --dl-primary-soft: color-mix(in srgb, var(--dl-primary) 10%, white);
+    --dl-border: #e4e7ec;
+    --dl-border-strong: #cfd4dc;
+    --dl-bg: #f5f6fa;
+    --dl-muted: #667085;
+    --dl-text: #1d2939;
 }
 
-// ---- Control panel (breadcrumb) -------------------------------------------
-.o_dl_control_panel {
-    padding: .6rem 1rem;
+// ---- Cards -----------------------------------------------------------------
+.o_dl_card {
     background: #fff;
-    border-radius: .5rem .5rem 0 0;
+    border: 1px solid var(--dl-border);
+    border-radius: $dl-radius;
+    box-shadow: $dl-shadow;
+}
 
-    .breadcrumb {
-        flex-wrap: nowrap;
-        font-size: 1rem;
+// ---- List page: hero + table -----------------------------------------------
+.o_dl_hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 1.25rem;
+    padding: 1.25rem 1.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--dl-primary) 0%, color-mix(in srgb, var(--dl-primary) 70%, #000) 100%);
+    border-radius: $dl-radius;
+    box-shadow: $dl-shadow;
+
+    .o_dl_hero_title { margin: 0; font-weight: 700; color: #fff; }
+    .o_dl_hero_sub { margin: .15rem 0 0; opacity: .85; }
+    .o_dl_btn_create {
+        padding: .55rem 1.1rem;
+        font-weight: 600;
+        color: var(--dl-primary);
+        background: #fff;
+        border: 0;
+        border-radius: 2rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+        transition: transform .15s ease, box-shadow .15s ease;
+        &:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, .2); color: var(--dl-primary); }
     }
+}
+
+.o_dl_empty {
+    padding: 3rem 1rem;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed var(--dl-border-strong);
+    border-radius: $dl-radius;
+    img { opacity: .6; margin-bottom: .75rem; }
+}
+
+.o_dl_list_card { padding: .25rem; }
+
+.o_dl_orders_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    th {
+        padding: .75rem 1rem;
+        font-size: .75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--dl-muted);
+        white-space: nowrap;
+        border-bottom: 1px solid var(--dl-border);
+    }
+    td {
+        padding: .85rem 1rem;
+        vertical-align: middle;
+        color: var(--dl-text);
+        border-bottom: 1px solid var(--dl-border);
+    }
+    tbody tr {
+        transition: background .12s ease;
+        &:hover { background: var(--dl-primary-soft); }
+        &:last-child td { border-bottom: 0; }
+    }
+    .o_dl_col_num { text-align: right; white-space: nowrap; }
+    .o_dl_col_center { text-align: center; }
+    .o_dl_col_actions { text-align: right; white-space: nowrap; }
+}
+
+.o_dl_order_link {
+    font-weight: 600;
+    color: var(--dl-primary);
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+}
+.o_dl_urgent {
+    margin-left: .4rem;
+    color: #d92d20;
+}
+.o_dl_icon_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--dl-muted);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background .12s ease, color .12s ease;
+    &:hover { background: #fff; color: var(--dl-primary); box-shadow: 0 0 0 1px var(--dl-border); }
+}
+
+// ---- Status pills ------------------------------------------------------------
+.o_dl_pill {
+    display: inline-flex;
+    align-items: center;
+    padding: .2rem .65rem;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    border-radius: 2rem;
+    color: #475467;
+    background: #f2f4f7;
+
+    &::before {
+        content: "";
+        width: .45rem;
+        height: .45rem;
+        margin-right: .4rem;
+        border-radius: 50%;
+        background: currentColor;
+    }
+    &.o_dl_pill_in_progress { color: #b54708; background: #fffaeb; }
+    &.o_dl_pill_done,
+    &.o_dl_pill_validated { color: #067647; background: #ecfdf3; }
+    &.o_dl_pill_cancel,
+    &.o_dl_pill_failed,
+    &.o_dl_pill_urgent { color: #b42318; background: #fef3f2; }
+    &.o_dl_pill_urgent::before { display: none; }
+}
+
+// ---- Form wrapper -------------------------------------------------------------
+.o_dl_form_view {
+    margin: 1rem 0 2rem;
+    color: var(--dl-text);
+
+    > .o_dl_card,
+    .o_dl_form_content > .o_dl_card { margin-bottom: 1.25rem; }
+}
+
+// ---- Breadcrumb ----------------------------------------------------------------
+.o_dl_control_panel {
+    padding: .25rem .25rem .75rem;
+
+    .breadcrumb { flex-wrap: nowrap; font-size: .95rem; }
     .breadcrumb-item {
         white-space: nowrap;
         a { text-decoration: none; color: var(--dl-primary); }
         a:hover { text-decoration: underline; }
         &.active {
-            font-weight: 500;
-            color: var(--bs-body-color);
+            font-weight: 600;
+            color: var(--dl-text);
             overflow: hidden;
             text-overflow: ellipsis;
         }
     }
 }
 
-// ---- Status bar (buttons + arrow steps) -----------------------------------
+// ---- Action bar + stepper --------------------------------------------------------
 .o_dl_statusbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: .5rem;
-    min-height: 3.25rem;
-    padding: .5rem 1rem;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+    padding: .75rem 1rem;
     background: #fff;
-    border-top: 1px solid var(--dl-border);
-    border-bottom: 1px solid var(--dl-border);
+    border: 1px solid var(--dl-border);
+    border-radius: $dl-radius;
+    box-shadow: $dl-shadow;
 }
 
 .o_dl_statusbar_buttons {
     display: flex;
     gap: .5rem;
+    .btn { border-radius: 2rem; padding-inline: 1.1rem; font-weight: 600; }
 }
 
 .o_dl_statusbar_status {
     display: flex;
+    align-items: center;
     margin-left: auto;
+    gap: 0;
 }
 
 .o_dl_arrow {
-    padding: .3rem 1rem .3rem 1.6rem;
-    margin-left: calc(-.7rem + 3px);
-    background: #e9ecef;
-    color: var(--dl-muted);
-    font-size: .875rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: .25rem .75rem .25rem 0;
+    margin-right: 1.5rem;
+    font-size: .85rem;
     font-weight: 500;
+    color: var(--dl-muted);
     white-space: nowrap;
-    clip-path: polygon(0 0, calc(100% - .7rem) 0, 100% 50%, calc(100% - .7rem) 100%, 0 100%, .7rem 50%);
 
-    &:first-child {
-        margin-left: 0;
-        padding-left: 1rem;
-        border-radius: .25rem 0 0 .25rem;
-        clip-path: polygon(0 0, calc(100% - .7rem) 0, 100% 50%, calc(100% - .7rem) 100%, 0 100%);
+    // dot
+    &::before {
+        content: "";
+        width: .65rem;
+        height: .65rem;
+        margin-right: .5rem;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid var(--dl-border-strong);
     }
-    &:last-child {
-        padding-right: 1.2rem;
+    // connector
+    &::after {
+        content: "";
+        position: absolute;
+        right: -1.25rem;
+        top: 50%;
+        width: 1rem;
+        height: 2px;
+        background: var(--dl-border);
+    }
+    &:last-child { margin-right: 0; &::after { display: none; } }
+
+    &.is-done {
+        color: var(--dl-text);
+        &::before { background: var(--dl-primary); border-color: var(--dl-primary); }
+        &::after { background: var(--dl-primary); }
     }
     &.is-current {
-        background: var(--dl-primary);
-        color: #fff;
-    }
-    &.is-cancel {
-        background: var(--bs-danger, #dc3545);
+        padding: .25rem .8rem;
+        color: var(--dl-primary);
+        font-weight: 700;
+        background: var(--dl-primary-soft);
+        border-radius: 2rem;
+        &::before { background: var(--dl-primary); border-color: var(--dl-primary); }
+        &.is-final::before { background: #12b76a; border-color: #12b76a; }
+        &.is-cancel { color: #b42318; background: #fef3f2; &::before { background: #d92d20; border-color: #d92d20; } }
     }
 }
 
 @media (max-width: 575.98px) {
-    // Only show the current step on phones
-    .o_dl_arrow {
-        margin: 0;
-        padding: .3rem .9rem;
-        clip-path: none;
-        border-radius: 1rem;
-        &:not(.is-current) { display: none; }
-    }
+    .o_dl_arrow:not(.is-current) { display: none; }
+    .o_dl_arrow { margin-right: 0; &::after { display: none; } }
 }
 
-// ---- Canvas + sheet --------------------------------------------------------
-.o_dl_form_content {
-    padding: 1rem;
-    background: var(--dl-bg);
-    border-radius: 0 0 .5rem .5rem;
-}
-
-.o_dl_sheet {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 1.5rem 1.5rem 1rem;
-    background: #fff;
-    border: 1px solid var(--dl-border);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
-
-    @media (max-width: 767.98px) {
-        padding: 1rem;
-    }
-}
+// ---- Canvas ------------------------------------------------------------------------
+.o_dl_form_content { padding: 0; background: transparent; }
 
 .o_dl_title {
-    margin: 0;
-    font-size: 2rem;
+    margin: 0 0 1rem;
+    font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -.01em;
 }
 
-// ---- Groups (label / value grid) ------------------------------------------
+// ---- Groups (label above value) -------------------------------------------------------
 .o_dl_group {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0 2.5rem;
-
-    & + .o_dl_group { margin-top: .25rem; }
+    gap: 1rem 2rem;
+    padding: 1.25rem 1.5rem;
 
     @media (min-width: 992px) {
         grid-template-columns: 1fr 1fr;
@@ -145,96 +288,86 @@
 }
 
 .o_dl_inner_group {
-    display: grid;
-    grid-template-columns: minmax(6.5rem, 35%) minmax(0, 1fr);
-    column-gap: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
     align-content: start;
-    align-items: start;
 
     .o_form_label {
-        display: flex;
-        align-items: center;
-        min-height: 2rem;
-        margin: 0;
-        padding: .25rem 0;
-        font-weight: 500;
-        color: var(--bs-body-color);
-    }
-
-    @media (min-width: 992px) {
-        &.o_dl_inner_group_wide {
-            grid-template-columns: minmax(6.5rem, 17.5%) minmax(0, 1fr);
-        }
-    }
-    @media (max-width: 575.98px) {
-        grid-template-columns: 1fr;
-        .o_form_label { min-height: 0; padding-bottom: 0; color: var(--dl-muted); font-size: .85rem; }
+        display: block;
+        margin: .6rem 0 0;
+        font-size: .78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        color: var(--dl-muted);
+        &:first-child { margin-top: 0; }
     }
 }
 
 .o_dl_value {
-    min-height: 2rem;
-    padding: .25rem 0;
+    min-height: 1.75rem;
+    padding: .1rem 0;
+    font-size: 1rem;
     word-break: break-word;
 }
 
-// ---- Inputs (backend "o_input" look: only a bottom border) -----------------
+// ---- Inputs ---------------------------------------------------------------------------
 .o_dl_input {
     display: block;
     width: 100%;
-    min-height: 2rem;
-    padding: .25rem .25rem;
-    color: var(--bs-body-color);
-    background-color: transparent;
-    border: 0;
-    border-radius: 0;
+    min-height: 2.5rem;
+    padding: .45rem .75rem;
+    color: var(--dl-text);
+    background-color: #fff;
+    border: 1px solid var(--dl-border-strong);
+    border-radius: .6rem;
     box-shadow: none;
     transition: border-color .15s ease, box-shadow .15s ease;
 
-    &:hover:not([readonly]) { border-bottom-color: #adb5bd; }
+    &:hover:not([readonly]) { border-color: #98a2b3; }
     &:focus {
         outline: 0;
-        background-color: transparent;
-        border-bottom-color: var(--dl-primary);
-        box-shadow: 0 1px 0 var(--dl-primary);
+        background-color: #fff;
+        border-color: var(--dl-primary);
+        box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--dl-primary) 18%, transparent);
     }
-    &::placeholder { color: #adb5bd; }
-    &[readonly] { cursor: pointer; }
+    &::placeholder { color: #98a2b3; }
+    &[readonly] { cursor: pointer; background-color: #f9fafb; }
 }
-select.o_dl_input {
-    padding-right: 1.75rem;   // keep room for the .form-select caret
-}
-textarea.o_dl_input {
-    min-height: 5rem;
-    resize: vertical;
-}
+select.o_dl_input { padding-right: 2rem; }
+textarea.o_dl_input { min-height: 6rem; resize: vertical; }
 
-// ---- Notebook ---------------------------------------------------------------
+// ---- Notebook ------------------------------------------------------------------------
 .o_dl_notebook {
-    margin-top: 1.5rem;
+    margin-top: 0;
+    padding: 0 0 .5rem;
+    overflow: visible;
 }
 .o_dl_notebook_tabs {
+    padding: .5rem 1rem 0;
     border-bottom: 1px solid var(--dl-border);
 
     .nav-link {
-        padding: .5rem 1rem;
+        padding: .65rem 1rem;
         margin-bottom: -1px;
-        color: var(--bs-body-color) !important;
-        font-weight: 500;
+        color: var(--dl-muted) !important;
+        font-weight: 600;
+        background: transparent;
+        border: 0;
         border-bottom: 2px solid transparent;
         cursor: pointer;
 
         &.active {
-            color: var(--dl-primary);
-            border-bottom-color: white;
-            border-top:2px solid rgba(31, 29, 29, 0.418);
-            border-right: 1px solid var(--dl-border);
-            border-left: 1px solid var(--dl-border);
+            color: var(--dl-primary) !important;
+            border-bottom-color: var(--dl-primary);
         }
     }
 }
+.o_dl_notebook .tab-content,
+.o_dl_notebook .o_dl_lines { padding: .5rem 1rem 0; }
 
-// ---- Editable lines (list look) ---------------------------------------------
+// ---- Editable lines ----------------------------------------------------------------------
 .o_dl_lines { padding-top: .25rem; }
 
 .o_dl_line {
@@ -246,108 +379,142 @@ textarea.o_dl_input {
     border-bottom: 1px solid var(--dl-border);
 
     @media (min-width: 768px) {
-        grid-template-columns: minmax(9rem, 1.3fr) minmax(8rem, 1.2fr) minmax(8rem, 2fr) 4rem 2.5rem;
+        grid-template-columns: minmax(9rem, 1.3fr) minmax(8rem, 1.2fr) minmax(8rem, 2fr) 4.5rem 2.5rem;
+        gap: .75rem;
     }
 }
-.o_dl_line.dental-line-row:hover {
-    background: rgba(0, 0, 0, .02);
-}
+.o_dl_line.dental-line-row:hover { background: #fafbfc; }
 .o_dl_line_header {
     display: none;
-    padding-top: .5rem;
-    padding-bottom: .5rem;
+    padding: .6rem .25rem;
+    font-size: .75rem;
     font-weight: 600;
-    border-bottom: 1px solid #adb5bd;
-    background-color: #eaeaea;
-    border-left: 1px solid #adb5bd;
-    border-right: 1px solid #adb5bd;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--dl-muted);
+    background: #f9fafb;
+    border-radius: .5rem;
+    border-bottom: 0;
 
     @media (min-width: 768px) { display: grid; }
 }
-
 .o_dl_cell_label {
     display: block;
-    font-size: .75rem;
+    font-size: .72rem;
     font-weight: 600;
+    text-transform: uppercase;
     color: var(--dl-muted);
-
     @media (min-width: 768px) { display: none; }
 }
-
 .o_dl_teeth {
     display: flex;
     align-items: center;
-    gap: .25rem;
+    gap: .4rem;
+    .btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        background: var(--dl-primary-soft);
+        border: 1px solid var(--dl-border-strong) !important;
+        border-radius: .6rem;
+        &:hover { background: #fff; border-color: var(--dl-primary) !important; }
+    }
 }
-
 .dental-quantity-input {
+    text-align: center;
     appearance: textfield;
     -moz-appearance: textfield;
     &::-webkit-inner-spin-button,
     &::-webkit-outer-spin-button { display: none; }
 }
-
 .o_dl_switch_wrap {
     display: flex;
     justify-content: flex-start;
     min-height: 0;
     margin: 0;
     padding-left: 0;
-
-    .form-check-input {
-        float: none;
-        margin: 0;
-        cursor: pointer;
-    }
+    .form-check-input { float: none; margin: 0; cursor: pointer; }
     @media (min-width: 768px) { justify-content: center; }
 }
-
 .o_dl_remove {
     justify-self: end;
-    padding: .25rem .5rem;
+    padding: .35rem .55rem;
     color: var(--dl-muted);
-    &:hover, &:focus { color: var(--bs-danger, #dc3545); }
+    border-radius: 50%;
+    &:hover, &:focus { color: #d92d20; background: #fef3f2; }
 }
-
 .o_dl_add_line {
-    padding: .6rem .5rem;
+    display: inline-flex;
+    align-items: center;
+    margin: .75rem 0 .5rem;
+    padding: .45rem 1rem;
     color: var(--dl-primary);
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
-    &:hover { text-decoration: underline; color: var(--dl-primary); }
+    background: var(--dl-primary-soft);
+    border-radius: 2rem;
+    &::before { content: "+"; margin-right: .4rem; font-weight: 700; }
+    &:hover { text-decoration: none; background: color-mix(in srgb, var(--dl-primary) 18%, white); color: var(--dl-primary); }
 }
 
-// ---- Read-only lines table ---------------------------------------------------
+// ---- Read-only tables ---------------------------------------------------------------------
 .o_dl_list_wrapper { overflow-x: auto; }
 .o_dl_list_table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+
     th {
-        padding: .5rem;
+        padding: .6rem .75rem;
+        font-size: .75rem;
         font-weight: 600;
-        white-space: nowrap;
         text-align: left;
-        border-bottom: 1px solid #adb5bd;
-        border-right: 1px dashed #adb5bd;
-        background-color: #eaeaea;
-        &:first-child { border-left: 1px solid #adb5bd; }
-        &:last-child { border-right: 1px solid #adb5bd; }
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        white-space: nowrap;
+        color: var(--dl-muted);
+        background: #f9fafb;
+        &:first-child { border-radius: .5rem 0 0 .5rem; }
+        &:last-child { border-radius: 0 .5rem .5rem 0; }
     }
     td {
-        padding: .5rem;
+        padding: .75rem;
         vertical-align: middle;
-        border-right: 1px dashed #adb5bd31;
         border-bottom: 1px solid var(--dl-border);
-        &:first-child { border-left: 1px solid #adb5bd; }
-        &:last-child { border-right: 1px solid #adb5bd; }
-
     }
-    tbody tr:hover { background: rgba(0, 0, 0, .025); }
-    .o_dl_col_num { text-align: right; }
+    tbody tr:hover { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .o_dl_col_num { text-align: right; white-space: nowrap; }
     .o_dl_col_center { text-align: center; }
 }
 
-// ---- Attachments -------------------------------------------------------------
+// ---- Totals -----------------------------------------------------------------------------------
+.o_dl_totals {
+    padding: 0;
+    .o_dl_inner_group {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: .35rem 1.5rem;
+        width: 100%;
+        max-width: 340px;
+        margin-left: auto;
+        padding: 1rem 1.25rem;
+        background: #fff;
+        border: 1px solid var(--dl-border);
+        border-radius: $dl-radius;
+        box-shadow: $dl-shadow;
+
+        .o_form_label { margin: 0; align-self: center; text-transform: none; font-size: .9rem; letter-spacing: 0; }
+        .o_form_label.fw-bold { color: var(--dl-text); font-size: 1rem; padding-top: .35rem; border-top: 1px solid var(--dl-border); }
+        .o_dl_value.fw-bold { font-size: 1.15rem; color: var(--dl-primary); padding-top: .35rem; border-top: 1px solid var(--dl-border); }
+    }
+}
+
+// ---- Attachments ---------------------------------------------------------------------------------
 .o_dl_attachments {
     margin: 0 0 .5rem;
     padding: 0;
@@ -358,11 +525,11 @@ textarea.o_dl_input {
         align-items: center;
         justify-content: space-between;
         gap: .5rem;
-        margin-bottom: .25rem;
-        padding: .15rem .5rem;
-        background: #f8f9fa;
+        margin-bottom: .35rem;
+        padding: .3rem .75rem;
+        background: #f9fafb;
         border: 1px solid var(--dl-border);
-        border-radius: .25rem;
+        border-radius: .6rem;
     }
     a {
         color: var(--dl-primary);
@@ -372,21 +539,21 @@ textarea.o_dl_input {
     }
 }
 
-// ---- Odontogram modal ---------------------------------------------------------
+// ---- Odontogram modal -------------------------------------------------------------------------------
 #dental-odontogram-modal {
     .modal-content {
         border: 0;
-        border-radius: .5rem;
-        box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .2);
+        border-radius: 1rem;
+        box-shadow: 0 1rem 3rem rgba(16, 24, 40, .25);
     }
-    .modal-header { border-bottom: 1px solid var(--dl-border, #d8dadd); }
-    .modal-title { font-weight: 600; }
+    .modal-header { border-bottom: 1px solid #e4e7ec; }
+    .modal-title { font-weight: 700; }
     .modal-footer {
         justify-content: flex-start;
-        border-top: 1px solid var(--dl-border, #d8dadd);
+        border-top: 1px solid #e4e7ec;
+        .btn { border-radius: 2rem; padding-inline: 1.25rem; font-weight: 600; }
     }
 }
-
 #dental-odontogram-chart {
     overflow-x: auto;
     text-align: center;
@@ -402,15 +569,13 @@ textarea.o_dl_input {
 
     .dental-tooth-shape rect,
     .dental-tooth-shape polygon {
-        fill: #e9ecef;
-        stroke: #6c757d;
+        fill: #f2f4f7;
+        stroke: #98a2b3;
         stroke-width: 1.5;
         transition: fill .15s ease, stroke .15s ease;
     }
     &:hover .dental-tooth-shape rect,
-    &:hover .dental-tooth-shape polygon {
-        stroke: var(--bs-primary, #0d6efd);
-    }
+    &:hover .dental-tooth-shape polygon { stroke: var(--bs-primary, #0d6efd); fill: #fff; }
     &.active .dental-tooth-shape rect,
     &.active .dental-tooth-shape polygon {
         fill: var(--bs-primary, #0d6efd);
@@ -419,7 +584,7 @@ textarea.o_dl_input {
 }
 .dental-tooth-label {
     font-size: 11px;
-    fill: #495057;
+    fill: #475467;
     pointer-events: none;
     user-select: none;
 }
@@ -428,7 +593,7 @@ textarea.o_dl_input {
     font-weight: 600;
 }
 .dental-midline-guide {
-    stroke: #ced4da;
+    stroke: #d0d5dd;
     stroke-dasharray: 4 3;
     stroke-width: 1;
 }

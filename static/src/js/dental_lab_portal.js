@@ -260,7 +260,7 @@ function initDentalLines() {
                 '</div>' +
             '</div>' +
             '<div class="o_dl_cell">' +
-                '<span class="o_dl_cell_label">Work Type</span>' +
+                '<span class="o_dl_cell_label">Element Type</span>' +
                 '<select class="form-select o_dl_input dental-product-select" required="required" name="lines-' + index + '-product_tmpl_id"></select>' +
             '</div>' +
             '<div class="o_dl_cell">' +
