@@ -21,6 +21,22 @@
 
 
     <!-- ===================================================================== -->
+    <!-- Theme: "Dark Mode" switch in the portal user dropdown (like backend)  -->
+    <!-- ===================================================================== -->
+    <template id="dental_lab_theme_user_menu" name="Dental Lab: Dark Mode switch" inherit_id="portal.user_dropdown" priority="50">
+        <xpath expr="//div[@id='o_logout_divider']" position="before">
+            <div role="menuitemcheckbox" aria-checked="false" tabindex="0"
+                 class="dropdown-item ps-3 o_dl_dark_mode_item">
+                <i class="fa fa-fw fa-moon-o me-1 small text-primary text-primary-emphasis"/>
+                <span class="flex-grow-1">Dark Mode</span>
+                <span class="form-check form-switch m-0 min-height-0">
+                    <input type="checkbox" class="form-check-input o_dl_dark_switch" tabindex="-1" aria-hidden="true"/>
+                </span>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- ===================================================================== -->
     <!-- Portal home tile                                                      -->
     <!-- ===================================================================== -->
     <template id="portal_my_home_dental_order" name="Show Dental Orders on Home" customize_show="True" inherit_id="portal.portal_my_home" priority="50">
