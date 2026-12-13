@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- ===================================================================== -->
+    <!-- Theme: set light/dark on <html> before first paint (no flash)         -->
+    <!-- ===================================================================== -->
+    <template id="dental_lab_theme_early" name="Dental Lab: early theme" inherit_id="web.frontend_layout" priority="50">
+        <xpath expr="//head" position="inside">
+            <script type="text/javascript">
+                (function () {
+                    try {
+                        var t = window.localStorage.getItem('dental_lab_theme');
+                        if (t !== 'dark' &amp;&amp; t !== 'light') {
+                            t = window.matchMedia &amp;&amp; window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                        }
+                        document.documentElement.setAttribute('data-dl-theme', t);
+                    } catch (e) {}
+                })();
+            </script>
+        </xpath>
+    </template>
+
 
     <!-- ===================================================================== -->
     <!-- Portal home tile                                                      -->
