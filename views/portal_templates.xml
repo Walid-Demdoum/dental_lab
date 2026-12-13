@@ -21,6 +21,32 @@
 
 
     <!-- ===================================================================== -->
+    <!-- Footer: remove "Powered by Odoo" and add a company contact strip      -->
+    <!-- (nodes are kept, only disabled, so other modules' xpaths still match) -->
+    <!-- ===================================================================== -->
+    <template id="dental_lab_brand_promotion" name="Dental Lab: no brand promotion" inherit_id="web.brand_promotion" priority="50">
+        <xpath expr="//div[hasclass('o_brand_promotion')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+
+    <template id="dental_lab_footer" name="Dental Lab: modern footer" inherit_id="web.frontend_layout" priority="50">
+        <xpath expr="//footer[@id='bottom']/div[@id='footer']" position="inside">
+            <div t-if="res_company.phone or res_company.email" class="o_dl_footer_main container">
+                <div class="o_dl_footer_name" t-out="res_company.name"/>
+                <ul class="o_dl_footer_contact list-unstyled">
+                    <li t-if="res_company.phone">
+                        <a t-attf-href="tel:#{res_company.phone}"><i class="fa fa-phone" role="img" aria-label="Phone" title="Phone"/><span t-out="res_company.phone"/></a>
+                    </li>
+                    <li t-if="res_company.email">
+                        <a t-attf-href="mailto:#{res_company.email}"><i class="fa fa-envelope-o" role="img" aria-label="Email" title="Email"/><span t-out="res_company.email"/></a>
+                    </li>
+                </ul>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- ===================================================================== -->
     <!-- Theme: "Dark Mode" switch in the portal user dropdown (like backend)  -->
     <!-- ===================================================================== -->
     <template id="dental_lab_theme_user_menu" name="Dental Lab: Dark Mode switch" inherit_id="portal.user_dropdown" priority="50">
