@@ -776,4 +776,11 @@ html[data-dl-theme="dark"] {
         --bs-btn-hover-border-color: #{#5b6b8f};
     }
     .modal-backdrop { --bs-backdrop-bg: #000; --bs-backdrop-opacity: .65; }
+    .navbar {
+        --navbar-color: rgba(255, 255, 255, 0.65) !important;
+    }
+    .breadcrumb {
+        --breadcrumb-divider-color : rgba(255, 255, 255, 0.75) !important;
+        --breadcrumb-item-active-color :rgba(255, 255, 255, 0.75) !important;
+    }
 }
