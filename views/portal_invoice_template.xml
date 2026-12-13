@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================================================================== -->
+    <!-- Invoices list (/my/invoices): hero + card table, like Work Orders     -->
+    <!-- ===================================================================== -->
+    <template id="dental_lab_invoices_list" name="Dental Lab: Invoices list look"
+              inherit_id="account.portal_my_invoices" priority="50">
+        <xpath expr="//t[@t-if='not invoices']" position="before">
+            <div class="o_dl_hero">
+                <div>
+                    <h2 class="o_dl_hero_title">Invoices</h2>
+                    <p class="o_dl_hero_sub">Review, download and follow the payment status of your invoices.</p>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-if='not invoices']" position="after">
+            <div t-if="not invoices" class="o_dl_empty">
+                <i class="fa fa-file-text-o" role="img" aria-label="No invoices"/>
+                <h5>No invoices yet</h5>
+                <p class="text-muted">There are currently no invoices and payments for your account.</p>
+            </div>
+        </xpath>
+        <!-- passed to portal.portal_table: classes of the table wrapper -->
+        <xpath expr="//t[@t-call='portal.portal_table']" position="inside">
+            <t t-set="classes" t-value="'o_dl_card o_dl_list_card o_dl_invoices_list'"/>
+        </xpath>
+        <!-- the default warning is kept in the tree but disabled (the empty state above replaces it) -->
+        <xpath expr="//t[@t-if='not invoices']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+
+    <!-- ===================================================================== -->
+    <!-- Invoice page (/my/invoices/<id>): breadcrumb + status bar + title     -->
+    <!-- ===================================================================== -->
+    <template id="dental_lab_invoice_page" name="Dental Lab: Invoice page look"
+              inherit_id="account.portal_invoice_page" priority="50">
+        <!-- replace the default breadcrumb bar by our own control panel -->
+        <xpath expr="//t[@t-call='portal.portal_layout']" position="inside">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_portal_invoice_sidebar')]" position="before">
+            <t t-set="dl_cancel" t-value="invoice.state == 'cancel'"/>
+            <t t-set="dl_paid" t-value="invoice.state == 'posted' and invoice.payment_state in ('paid', 'in_payment', 'reversed')"/>
+            <t t-set="dl_rank" t-value="1 if dl_cancel else (0 if invoice.state == 'draft' else (2 if dl_paid else 1))"/>
+            <t t-set="dl_overdue" t-value="invoice.state == 'posted' and invoice.invoice_date_due and invoice.invoice_date_due &lt; datetime.date.today() and invoice.payment_state in ('not_paid', 'partial')"/>
+
+            <div class="o_dl_form_view o_dl_invoice_head">
+                <nav class="o_dl_control_panel" aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item">
+                            <a href="/my" title="Home"><i class="fa fa-home"/></a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a t-attf-href="/my/invoices?{{ keep_query() }}">Invoices</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            <t t-if="invoice.name != '/'" t-out="invoice.name"/>
+                            <em t-else="">Draft Invoice</em>
+                        </li>
+                    </ol>
+                </nav>
+
+                <div class="o_dl_statusbar">
+                    <div class="o_dl_statusbar_meta">
+                        <span t-if="invoice.invoice_date" class="o_dl_meta_chip">
+                            <i class="fa fa-calendar-o" role="img" aria-label="Invoice date" title="Invoice date"/>
+                            <span t-field="invoice.invoice_date"/>
+                        </span>
+                        <span t-if="invoice.invoice_date_due and not dl_paid and not dl_cancel"
+                              t-attf-class="o_dl_meta_chip #{'is-overdue' if dl_overdue else ''}">
+                            <i class="fa fa-clock-o" role="img" aria-label="Due date" title="Due date"/>
+                            Due <span t-field="invoice.invoice_date_due"/>
+                        </span>
+                    </div>
+                    <div class="o_dl_statusbar_status" role="group">
+                        <span t-attf-class="o_dl_arrow #{'is-current' if dl_rank == 0 else 'is-done'}">Draft</span>
+                        <span t-if="not dl_cancel"
+                              t-attf-class="o_dl_arrow #{'is-current' if dl_rank == 1 else ('is-done' if dl_rank &gt; 1 else '')}">Waiting for Payment</span>
+                        <span t-if="not dl_cancel"
+                              t-attf-class="o_dl_arrow #{'is-current is-final' if dl_rank == 2 else ''}">Paid</span>
+                        <span t-if="dl_cancel" class="o_dl_arrow is-current is-cancel">Cancelled</span>
+                    </div>
+                </div>
+
+                <h1 class="o_dl_title">
+                    <t t-if="invoice.name != '/'" t-out="invoice.name"/>
+                    <em t-else="">Draft Invoice</em>
+                    <span t-if="dl_overdue" class="o_dl_pill o_dl_pill_urgent ms-2"><i class="fa fa-exclamation-circle me-1"/>Overdue</span>
+                </h1>
+            </div>
+        </xpath>
+
+        <!-- chatter as a card -->
+        <xpath expr="//div[@id='invoice_communication']" position="attributes">
+            <attribute name="class" add="o_dl_card o_dl_invoice_chatter" separator=" "/>
+        </xpath>
+    </template>
+
+    <!-- "Powered by Odoo" at the bottom of every portal record sidebar (invoices, orders...) -->
+    <template id="dental_lab_record_sidebar" name="Dental Lab: no brand in record sidebar"
+              inherit_id="portal.portal_record_sidebar" priority="50">
+        <xpath expr="//div[hasclass('mt-5')][hasclass('small')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+</odoo>
