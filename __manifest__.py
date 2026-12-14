@@ -23,6 +23,7 @@
         'views/login_templates.xml',
         'views/portal_invoice_template.xml',
         'views/res_partner_view.xml',
+        'views/account_move_views.xml',
         'reports/dental_order_report.xml',
         'reports/invoice_report.xml',
     ],

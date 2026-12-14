@@ -6,6 +6,8 @@ class AccountMove(models.Model):
 
     work_order_ids = fields.One2many('dental.lab.order', 'invoice_id', string="Dental orders")
     is_grouped_invoice = fields.Boolean(string="Grouped invoice",default=False,readonly=True)
+    period_start = fields.Date(string="Period")
+    period_end = fields.Date(string="Period finish")
 
     def action_print_pdf(self):
         self.ensure_one()

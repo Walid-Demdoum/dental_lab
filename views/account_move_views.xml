@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_inherit_dental_lab" model="ir.ui.view">
+        <field name="name">view_move_form_inherit_dental_lab</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_right_group']/label[@for='invoice_date']" position="before">
+                <label for="period_start" invisible="not period_start"/>
+                <div class="o_row" invisible="not period_start">
+                    <field name="period_start" readonly="1"/>
+                    <i class="fa fa-long-arrow-right mx-2 text-muted"></i>
+                    <field name="period_end" readonly="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

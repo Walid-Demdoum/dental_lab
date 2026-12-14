@@ -280,6 +280,9 @@ class DentalLabOrder(models.Model):
         if not lines:
             raise UserError(_("There is nothing to invoice on the selected work orders."))
 
+        first_order_date = order[0].date_order
+        last_order_date = order[-1].date_order
+
         invoice = self.env['account.move'].with_company(orders.company_id).create({
             'move_type': 'out_invoice',
             'partner_id': partner.id,
@@ -288,6 +291,8 @@ class DentalLabOrder(models.Model):
             'invoice_origin': ", ".join(orders.mapped('name')),
             'is_grouped_invoice':True,
             'invoice_line_ids': lines,
+            'period_start':first_order_date,
+            'period_end':last_order_date,
         })
         orders.invoice_id = invoice
         for order in orders:
