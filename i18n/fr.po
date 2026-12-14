@@ -352,10 +352,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/dental_lab/models/dental_lab_order.py:0
 msgid ""
-"All selected work orders must belong to the same dentist or to the same lab."
+"You cannot create a grouped invoice for work orders of different dentists, "
+"even if they belong to the same company. Please select work orders of a "
+"single dentist."
 msgstr ""
-"Tous les ordres de travail sélectionnés doivent appartenir au même dentiste "
-"ou au même laboratoire."
+"Vous ne pouvez pas créer une facture groupée pour des ordres de travail de "
+"dentistes différents, même s'ils appartiennent à la même société. Veuillez "
+"sélectionner des ordres de travail d'un seul dentiste."
 
 #. module: dental_lab
 #. odoo-python

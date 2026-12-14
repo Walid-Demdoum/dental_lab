@@ -236,14 +236,18 @@ class DentalLabOrder(models.Model):
 
 
     def _get_grouped_invoice_partner(self):
-        """Common dentist, or the common parent company if the orders come from different contacts of it."""
+        """Return the single dentist of the selected orders.
+
+        Orders of different dentists can never be grouped on one invoice, even
+        when those dentists are contacts of the same parent company.
+        """
         partners = self.mapped('partner_id')
-        if len(partners) == 1:
-            return partners
-        commercial = partners.mapped('commercial_partner_id')
-        if len(commercial) == 1:
-            return commercial
-        raise UserError(_("All selected work orders must belong to the same dentist or to the same lab."))
+        if len(partners) != 1:
+            raise ValidationError(_(
+                "You cannot create a grouped invoice for work orders of different dentists, "
+                "even if they belong to the same company. Please select work orders of a single dentist."
+            ))
+        return partners
 
     def action_create_grouped_invoice(self):
         if not self.env.user.has_group('dental_lab.group_dental_lab_manager'):
