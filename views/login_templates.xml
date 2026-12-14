@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================================================================== -->
+    <!-- Login layout (login, reset password, sign up...): modern card         -->
+    <!-- ===================================================================== -->
+    <template id="dental_lab_login_layout" name="Dental Lab: login layout look"
+              inherit_id="web.login_layout" priority="50">
+        <!-- page background hook (replaces the flat bg-100) -->
+        <xpath expr="//t[@t-set='body_classname']" position="attributes">
+            <attribute name="t-value">'o_dl_login_body'</attribute>
+        </xpath>
+        <!-- card hook (the card uses t-attf-class, not class) -->
+        <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]" position="attributes">
+            <attribute name="t-attf-class" add="o_dl_login_card" separator=" "/>
+        </xpath>
+        <!-- dark mode switch, top right (handled by dental_lab_theme.js) -->
+        <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]" position="before">
+            <div class="o_dl_login_theme o_dl_dark_mode_item" role="switch" tabindex="0"
+                 aria-checked="false" title="Dark mode" aria-label="Dark mode">
+                <i class="fa fa-moon-o o_dl_login_theme_moon" aria-hidden="true"/>
+                <i class="fa fa-sun-o o_dl_login_theme_sun" aria-hidden="true"/>
+            </div>
+        </xpath>
+        <!-- no "Powered by Odoo" (node kept, only disabled) -->
+        <xpath expr="//div[hasclass('border-top')]//a[@target='_blank']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+    </template>
+    
+</odoo>
