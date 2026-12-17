@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e-20260131\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 15:19+0000\n"
-"PO-Revision-Date: 2026-12-13 15:19+0000\n"
+"POT-Creation-Date: 2026-12-17 15:32+0000\n"
+"PO-Revision-Date: 2026-12-17 15:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -85,8 +85,8 @@ msgid ""
 "<i class=\"fa fa-calendar-o\" role=\"img\" aria-label=\"Invoice date\" "
 "title=\"Invoice date\"/>"
 msgstr ""
-"<i class=\"fa fa-calendar-o\" role=\"img\" aria-label=\"Date de la facture\" "
-"title=\"Date de la facture\"/>"
+"<i class=\"fa fa-calendar-o\" role=\"img\" aria-label=\"Date de la facture\""
+" title=\"Date de la facture\"/>"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.dental_lab_invoice_page
@@ -100,7 +100,7 @@ msgstr ""
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.dental_lab_footer
 msgid "<i class=\"fa fa-envelope-o\" role=\"img\" aria-label=\"Email\" title=\"Email\"/>"
-msgstr "<i class=\"fa fa-envelope-o\" role=\"img\" aria-label=\"Email\" title=\"Email\"/>"
+msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.dental_lab_invoice_page
@@ -120,6 +120,11 @@ msgid ""
 msgstr ""
 "<i class=\"fa fa-fw fa-moon-o me-1 small text-primary text-primary-emphasis\"/>\n"
 "                <span class=\"flex-grow-1\">Mode Sombre</span>"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.view_move_form_inherit_dental_lab
+msgid "<i class=\"fa fa-long-arrow-right mx-2 text-muted\" title=\"arrow\"/>"
+msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_page
@@ -157,7 +162,7 @@ msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<span class=\"dl_paid\">PAID</span>"
+msgid "<span class=\"mx-1\">•</span>"
 msgstr ""
 
 #. module: dental_lab
@@ -233,53 +238,56 @@ msgstr "<span class=\"o_stat_text\">Facture</span>"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Credit Note Date:</strong>"
-msgstr "<strong>Date de l'avoir :</strong>"
-
-#. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Customer Code</strong>"
-msgstr "<strong>Code client</strong>"
-
-#. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Date:</strong>"
+msgid "<span>Date:</span>"
 msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Delivery Date</strong>"
-msgstr "<strong>Date de livraison</strong>"
+msgid "<span>Email:</span>"
+msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Due Date</strong>"
-msgstr "<strong>Date d’échéance</strong>"
+msgid "<span>N°:</span>"
+msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Invoice Date:</strong>"
-msgstr "<strong>Date de la facture :</strong>"
+msgid "<span>Phone:</span>"
+msgstr "<span>Téléphone :</span>"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Partner:</strong>"
-msgstr "<strong>Dentiste :</strong>"
+msgid "<strong>INVOICED TO: </strong>"
+msgstr "<strong>FACTURÉ À : </strong>"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "<strong>PAYMENT MODE: </strong> <br/>"
+msgstr "<strong>MODE DE PAIEMENT :</strong> <br/>"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid ""
+"<strong>PAYMENT STATUS: </strong>\n"
+"                            <br/>"
+msgstr ""
+"<strong>STATUS DE PAIEMENT:</strong>\n"
+"                            <br/>"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid ""
+"<strong>PERIOD: </strong>\n"
+"                            <br/>"
+msgstr ""
+"<strong>PÉRIODE:</strong>\n"
+"                            <br/>"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_form_view
 msgid "<strong>Please fix the following:</strong>"
 msgstr "<strong>Veuillez corriger les éléments suivants:</strong>"
-
-#. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Receipt Date:</strong>"
-msgstr "<strong>Date de réception :</strong>"
-
-#. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "<strong>Reference</strong>"
-msgstr "<strong>Référence</strong>"
 
 #. module: dental_lab
 #. odoo-python
@@ -351,18 +359,6 @@ msgstr ""
 #. module: dental_lab
 #. odoo-python
 #: code:addons/dental_lab/models/dental_lab_order.py:0
-msgid ""
-"You cannot create a grouped invoice for work orders of different dentists, "
-"even if they belong to the same company. Please select work orders of a "
-"single dentist."
-msgstr ""
-"Vous ne pouvez pas créer une facture groupée pour des ordres de travail de "
-"dentistes différents, même s'ils appartiennent à la même société. Veuillez "
-"sélectionner des ordres de travail d'un seul dentiste."
-
-#. module: dental_lab
-#. odoo-python
-#: code:addons/dental_lab/models/dental_lab_order.py:0
 msgid "All selected work orders must use the same currency."
 msgstr ""
 "Tous les ordres de travail sélectionnés doivent utiliser la même devise."
@@ -380,8 +376,8 @@ msgstr "Montant"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "Amount due"
-msgstr "Montant dû"
+msgid "Amount due:"
+msgstr "Montant dû :"
 
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_res_partner__anon_code
@@ -417,6 +413,11 @@ msgid "Attachment Filename"
 msgstr "Nom du fichier join"
 
 #. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Aucun versements n'est enregisté pour cette facture."
+msgstr ""
+
+#. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__barcode
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_workorder_document
 #: model_terms:ir.ui.view,arch_db:dental_lab.view_dental_lab_order_form
@@ -437,6 +438,11 @@ msgstr "ANNULÉ"
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
 msgid "CREDIT NOTE"
 msgstr "AVOIR"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Cabinet:"
+msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.view_dental_lab_order_form
@@ -538,8 +544,14 @@ msgid "DRAFT INVOICE"
 msgstr "FACTURE BROUILLION"
 
 #. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.dental_lab_login_layout
+msgid "Dark mode"
+msgstr "Mode"
+
+#. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_pmma_line__date
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_page
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_workorder_document
 msgid "Date"
 msgstr ""
@@ -578,6 +590,11 @@ msgstr "Ordre de travail"
 #: model:ir.model,name:dental_lab.model_dental_lab_order_stage
 msgid "Dental Lab Work Order Step"
 msgstr "Étape de la fiche de travaux pour laboratoire dentaire"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Dental Prosthesis Laboratory"
+msgstr "Laboratoire de prothèses dentaire"
 
 #. module: dental_lab
 #. odoo-javascript
@@ -626,7 +643,6 @@ msgstr "Dentistes"
 #: model:ir.model.fields,field_description:dental_lab.field_pmma_line__description
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_lines
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_page
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_workorder_document
 msgid "Description"
 msgstr ""
@@ -661,6 +677,11 @@ msgstr "Nom d'affichage"
 #: model_terms:ir.ui.view,arch_db:dental_lab.view_dental_lab_order_search
 msgid "Done"
 msgstr "Terminé"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Dr:"
+msgstr ""
 
 #. module: dental_lab
 #. odoo-python
@@ -741,12 +762,17 @@ msgstr ""
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_workorder_document
 msgid "Form No."
-msgstr "Formulaire n°"
+msgstr "N⁰ Fiche"
 
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__ref
 msgid "Form Number"
 msgstr "Numéro de fiche"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Form N°"
+msgstr "N⁰ Fiche"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.view_dental_lab_order_search
@@ -829,7 +855,7 @@ msgstr "En cours"
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_workorder_document
 msgid "Instructions"
-msgstr "Instructions"
+msgstr ""
 
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__notes
@@ -935,11 +961,6 @@ msgid "Line %s: select at least one tooth."
 msgstr "Ligne %s : sélectionnez au moins une dent."
 
 #. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "Logo"
-msgstr ""
-
-#. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.view_dental_lab_order_form
 msgid "Mark as Done"
 msgstr "Marquer comme terminé"
@@ -963,6 +984,11 @@ msgstr ""
 #: model:dental.lab.order.stage,name:dental_lab.stage_production
 msgid "Milling / Printing"
 msgstr "Impréssion / Fraisage"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Mode"
+msgstr ""
 
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__my_activity_date_deadline
@@ -1173,6 +1199,11 @@ msgid "Other"
 msgstr "Autre"
 
 #. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "P.U"
+msgstr ""
+
+#. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_page
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_workorder_document
 #: model_terms:ir.ui.view,arch_db:dental_lab.view_dental_lab_order_form
@@ -1216,6 +1247,7 @@ msgstr "Payé"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_my_dental_orders
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_workorder_document
 msgid "Patient"
 msgstr ""
@@ -1237,9 +1269,31 @@ msgid "Patient name is required."
 msgstr "Le nom du patient est requis."
 
 #. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Payment tracking"
+msgstr "SUIVI DES VERSEMENTS"
+
+#. module: dental_lab
+#: model:ir.model.fields,field_description:dental_lab.field_account_bank_statement_line__period_start
+#: model:ir.model.fields,field_description:dental_lab.field_account_move__period_start
+msgid "Period"
+msgstr "Période"
+
+#. module: dental_lab
+#: model:ir.model.fields,field_description:dental_lab.field_account_bank_statement_line__period_end
+#: model:ir.model.fields,field_description:dental_lab.field_account_move__period_end
+msgid "Period finish"
+msgstr "Fin période"
+
+#. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__price_total_pmma
 msgid "Pmma lines total"
 msgstr "Total des lignes de PMMA "
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Prestation"
+msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_my_dental_orders
@@ -1289,11 +1343,6 @@ msgstr "Évaluations"
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_my_dental_orders
 msgid "Reference"
 msgstr "Référence"
-
-#. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "Reg. No:"
-msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_attachments
@@ -1457,14 +1506,8 @@ msgstr "Soumettre"
 
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__total_wo_price
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
 msgid "Subtotal"
 msgstr "Sous-total"
-
-#. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "Taxes"
-msgstr "Impôts"
 
 #. module: dental_lab
 #: model:ir.model.fields.selection,name:dental_lab.selection__res_partner__partner_type__tech
@@ -1510,7 +1553,8 @@ msgstr ""
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.dental_lab_invoices_list
 msgid "There are currently no invoices and payments for your account."
-msgstr "Il n’y a actuellement aucune facture ni aucun paiement pour votre compte."
+msgstr ""
+"Il n’y a actuellement aucune facture ni aucun paiement pour votre compte."
 
 #. module: dental_lab
 #. odoo-python
@@ -1547,8 +1591,15 @@ msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "Total amount in words: <br/>"
-msgstr "Montant total en toutes lettres : <br/>"
+msgid "Total amount in words: This invoice is for the total amount of:"
+msgstr ""
+"Montant total en toutes lettres : Arrétée la présente facture à la somme de "
+":"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Total payment:"
+msgstr "Total versements :"
 
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_order_line__total_price
@@ -1580,14 +1631,8 @@ msgstr "Prix Unitaire"
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_order_line__unit_price
 #: model:ir.model.fields,field_description:dental_lab.field_pmma_line__unit_price
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
 msgid "Unit price"
 msgstr "Prix unitaire"
-
-#. module: dental_lab
-#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "Untaxed amount"
-msgstr "Montant non imposé"
 
 #. module: dental_lab
 #: model:ir.model.fields.selection,name:dental_lab.selection__dental_lab_order__priority__1
@@ -1718,6 +1763,18 @@ msgstr ""
 #. module: dental_lab
 #. odoo-python
 #: code:addons/dental_lab/models/dental_lab_order.py:0
+msgid ""
+"You cannot create a grouped invoice for work orders of different dentists, "
+"even if they belong to the same company. Please select work orders of a "
+"single dentist."
+msgstr ""
+"Vous ne pouvez pas créer une facture groupée pour des ordres de travail de "
+"dentistes différents, même s'ils appartiennent à la même société. Veuillez "
+"sélectionner des ordres de travail d'un seul dentiste."
+
+#. module: dental_lab
+#. odoo-python
+#: code:addons/dental_lab/models/dental_lab_order.py:0
 msgid "You must add at least one work order line before starting this order."
 msgstr ""
 "Vous devez ajouter au moins une ligne d’ordre de travail avant de le "
@@ -1757,5 +1814,5 @@ msgstr ""
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "· Patient:"
-msgstr ""
+msgid "to"
+msgstr "au"
