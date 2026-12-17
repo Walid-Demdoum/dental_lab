@@ -35,8 +35,7 @@
                         .dl_inv .dl_company_logo {max-width: 22mm;max-height: 14mm;margin: 5px;vertical-align: middle;}
                         .dl_inv .dl_company_info {display: inline-block;vertical-align: middle;max-width: 34mm;font-size: 5pt;line-height: 1.25;color: #666;}
                         .dl_inv .dl_company_name {font-size: 8pt;font-weight: bold;color: #222;margin-bottom: 2px;}
-                        .dl_inv .dl_header_title {width: 75%;text-align: center;padding-left: 12px !important;}
-                        .dl_inv .dl_title {font-size: 17pt;font-weight: bold;letter-spacing: .7px;line-height: 1.15;margin: 0;color: #222;}
+                        .dl_inv .dl_header_title {width: 75%;padding-left: 12px !important;}
                         .dl_inv .dl_paid {display: inline-block;color: #2e7d32;background: #e8f5e9;font-size: 7pt;font-weight: bold;padding: 2px 9px;border-radius: 10px;letter-spacing: .7px;margin-top: 5px;}
                         
                         .dl_inv table { width: 100%; border-collapse: collapse; }
@@ -68,6 +67,7 @@
                         .dl_inv .dl_paid { display: inline-block; color: #2e7d32; font-weight: bold; padding: 0 8px; letter-spacing: 1px; }
                         .dl_inv .dl_foot_notes { margin-top: 12px; page-break-inside: avoid; }
                         .dl_foot_bar { padding-top: 4px; font-size: 8pt; color: #777; }
+                        .no-border {border-left: 0px solid white !important;border-bottom: 0px solid white !important;}
                     </style>
 
                     <div class="dl_band"/>
@@ -88,21 +88,27 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="dl_header_title">
+                            <td class="dl_header_title text-end">
                                 <h1 class="dl_title">
                                     <t t-if="o.move_type == 'out_refund'">
-                                        CREDIT NOTE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                        CREDIT NOTE
                                     </t>
                                     <t t-elif="o.state == 'cancel'">
-                                        CANCELLED <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                        CANCELLED
                                     </t>
                                     <t t-elif="o.state == 'draft'">
-                                        DRAFT INVOICE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                        DRAFT INVOICE
                                     </t>
                                     <t t-else="">
-                                        INVOICE <span t-if="o.name and o.name != '/'" t-out="o.name"/>
+                                        INVOICE
                                     </t>
                                 </h1>
+                                <div name="invoice_number" class="fw-bold">
+                                    N⁰: <span t-field="o.name"/>
+                                </div>
+                                <div name="invoice_date" class="fw-bold">
+                                    DATE: <span t-field="o.invoice_date"/>
+                                </div>
                                 <div t-if="o.payment_state in ('paid', 'in_payment') and o.state == 'posted'">
                                     <span class="dl_paid">PAID</span>
                                 </div>
@@ -111,116 +117,129 @@
                     </table>
 
                     <!-- Customer + invoice details -->
-                    <div id="informations" class="row mb-4 mt-4" t-if="o.invoice_date or (o.invoice_date_due and o.move_type == 'out_invoice' and o.state == 'posted') or o.delivery_date or o.invoice_origin or o.partner_id.ref or o.ref or o.invoice_incoterm_id">
-                        <div class="col" t-if="o.partner_id" name="partner_id">
-                            <strong>Partner:</strong>
-                            <div t-field="o.partner_id"/>
+                    <div id="informations" class="row mb-4 mt-4">
+                        <div class="col fw-bold" name="partner_id" t-if="o.partner_id">
+                            <strong>INVOICED TO: </strong>
+                            <div> Dr: <span t-field="o.partner_id.name"/></div>
+                            <div> Cabinet: <span t-field="o.partner_id.parent_id"/></div>
                         </div>
-                        <div class="col" t-if="o.invoice_date" name="invoice_date">
-                            <t t-if="o.move_type == 'out_invoice'"><strong>Invoice Date:</strong></t>
-                            <t t-elif="o.move_type == 'out_refund'"><strong>Credit Note Date:</strong></t>
-                            <t t-elif="o.move_type == 'out_receipt'"><strong>Receipt Date:</strong></t>
-                            <t t-else=""><strong>Date:</strong></t>
-                            <div t-field="o.invoice_date"/>
-                        </div>
-                        <div class="col" t-if="o.invoice_date_due and o.move_type == 'out_invoice' and o.state == 'posted'" name="due_date">
-                            <strong>Due Date</strong>
-                            <div t-field="o.invoice_date_due"/>
-                        </div>
-                        <div class="col" t-if="o.delivery_date" name="delivery_date">
-                            <strong>Delivery Date</strong>
-                            <div t-field="o.delivery_date"/>
-                        </div>
-                        <div class="col" t-if="o.partner_id.ref" name="customer_code">
-                            <strong>Customer Code</strong>
-                            <div t-field="o.partner_id.ref"/>
-                        </div>
-                        <div class="col" t-if="o.ref" name="reference">
-                            <strong>Reference</strong>
-                            <div t-field="o.ref"/>
+                        <div class="col text-end" name="period">
+                            <div name="invoice_period">
+                                <strong>PERIOD: <span t-field="o.period_start"/> to <span t-field="o.period_end"/></strong>
+                            </div>
+                            <div name="payment_mode">
+                                <strong>PAYMENT STATUS: <span t-field="o.status_in_payment"/> </strong>
+                            </div>
+                            <div name="payment_mode">
+                                <strong>PAYMENT MODE: </strong>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Lines -->
-                    <table class="dl_lines">
+                    <table class="table table-sm">
                         <thead>
                             <tr>
-                                <th style="text-align:left;">Description</th>
-                                <th class="dl_c" style="width:9%;">Qty</th>
-                                <th class="dl_r" style="width:15%;">Unit price</th>
-                                <th t-if="show_tax" class="dl_c" style="width:12%;">Taxes</th>
-                                <th class="dl_r" style="width:16%;">Amount</th>
+                                <th>N⁰</th>
+                                <th>Patient</th>
+                                <th>Date</th>
+                                <th>Form N⁰</th>
+                                <th>Prestation</th>
+                                <th>P.U</th>
+                                <th>Qty</th>
+                                <th>Amount</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <t t-foreach="blocks" t-as="b">
-                                <tr t-if="b['section']" class="dl_section">
-                                    <td t-att-colspan="ncols">
-                                        <span t-out="b['section'].name"/>
-                                        <span t-if="b['patient']" class="dl_muted" style="font-weight:normal;">
-                                            &#160;·&#160;Patient: <span t-out="b['patient']"/>
-                                        </span>
-                                    </td>
-                                </tr>
-                                <t t-foreach="b['lines']" t-as="l">
-                                    <tr t-if="l.display_type == 'line_note'" class="dl_note">
-                                        <td t-att-colspan="ncols"><span t-field="l.name"/></td>
+                            <t t-set="count" t-value="1"/>
+                            <t t-foreach="o.work_order_ids" t-as="order">
+                                <t t-foreach="order.work_order_line_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-esc="count"/>
+                                            <t t-set="count" t-value="count+1"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="order.patient_name"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="order.date_order"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="order.ref"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.product_tmpl_id"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.unit_price"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.quantity"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.total_price"/>
+                                        </td>
                                     </tr>
-                                    <t t-else="">
-                                        <tr t-att-class="'dl_zebra td_boxed' if l_index % 2 else 'td_boxed'">
-                                            <td>
-                                                <span t-field="l.name"/>
-                                            </td>
-                                            <td class="dl_c"><span t-out="'%g' % l.quantity"/></td>
-                                            <td class="dl_r">
-                                                <span t-field="l.price_unit"
-                                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                                <div t-if="l.discount" class="dl_small">-<span t-out="'%g' % l.discount"/>%</div>
-                                            </td>
-                                            <td t-if="show_tax" class="dl_c dl_small">
-                                                <span t-out="', '.join(t.invoice_label or t.name for t in l.tax_ids)"/>
-                                            </td>
-                                            <td class="dl_r">
-                                                <strong t-field="l.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                            </td>
-                                        </tr>
-                                    </t>
                                 </t>
-                                <tr t-if="grouped and b['section']" class="dl_subtotal td_boxed">
-                                    <td t-att-colspan="ncols - 1">Subtotal</td>
-                                    <td class="dl_r">
-                                        <span t-out="b['subtotal']" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
-                                    </td>
-                                </tr>
                             </t>
+                            <tr>
+                                <td colspan="7" >Total</td>
+                                <td class="fw-bold text-end"><span t-field="o.amount_total"/></td>
+                            </tr>
                         </tbody>
                     </table>
 
-                    <!-- Totals -->
-                    <table class="dl_totals">
-                        <tr t-if="o.amount_tax">
-                            <td>Untaxed amount</td>
-                            <td class="dl_r"><span t-field="o.amount_untaxed"/></td>
-                        </tr>
-                        <tr t-if="o.amount_tax">
-                            <td>Taxes</td>
-                            <td class="dl_r"><span t-field="o.amount_tax"/></td>
-                        </tr>
-                        <tr class="dl_grand">
-                            <td>Total</td>
-                            <td class="dl_r"><span t-field="o.amount_total"/></td>
-                        </tr>
-                        <tr class="dl_due">
-                            <td>Amount due</td>
-                            <td class="dl_r"><span t-field="o.amount_residual"/></td>
-                        </tr>
-                    </table>
-                    <div class="text-end mb-2">
-                        <p class="lh-sm" >
-                            Total amount in words: <br/>
-                            <small class="text-muted lh-sm"><span t-field="o.amount_total_words"/></small>
-                        </p>
+                    <div class="row">
+                        <div class="col-8">
+                        </div>
+                        <div class="col-4 mb-2">
+                            <p class="lh-sm" >
+                                Total amount in words: <br/>
+                                <small class="text-muted lh-sm"><span t-field="o.amount_total_words"/></small>
+                            </p>
+                        </div>
                     </div>
+
+                    <div class="row">
+                        <t t-set="amount_paid" t-value="0"/>
+                        <div class="col-6" name="payment_tracking">
+                            <h4 class="fw-bold">Payment tracking</h4>
+                            <table class="table table-sm" >
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Mode</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.reconciled_payment_ids" t-as="payment">
+                                        <tr>
+                                            <td>
+                                                <span t-field="payment.date"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-field="payment.amount"/>
+                                                <t t-set="amount_paid" t-value="amount_paid + payment.amount"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="payment.payment_method_line_id.journal_id"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-6" style="margin-left:50px;margin-top:30px;">
+                            <h6 class="fw-bold">
+                                Total payed:  <span t-esc="amount_paid" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                            </h6>
+                            <h6 class="fw-bold">
+                                Amount due: <span t-field="o.amount_residual"/>
+                            </h6>
+                        </div>
+                    </div>
+                    
                 </div>
                
 
