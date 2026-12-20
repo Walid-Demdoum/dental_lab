@@ -186,8 +186,6 @@ class DentalLabOrder(models.Model):
         lines = []
         for line in self.work_order_line_ids:
             name = line.product_tmpl_id.name
-            if line.description:
-                name += " - %s" % line.description
             if line.teeth:
                 name += _(" (teeth: %s)", line.teeth)
             lines.append(Command.create({
@@ -274,7 +272,7 @@ class DentalLabOrder(models.Model):
             order_lines = order._prepare_invoice_vals()['invoice_line_ids']
             if not order_lines:
                 continue
-            section = order.name + (" - %s" % order.ref if order.ref else "")
+            section = f"{order.name} ●● {order.ref} ●● {order.patient_name}" if order.ref else order.name
             lines.append(Command.create({'display_type': 'line_section', 'name': section}))
             lines += order_lines
         if not lines:
