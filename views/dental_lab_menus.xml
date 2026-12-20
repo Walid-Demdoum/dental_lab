@@ -49,7 +49,7 @@
         id="dentist_menu"
         name="Dentists"
         action="dentist_view_action"
-        groups="base.group_user"
+        groups="dental_lab.group_dental_lab_manager"
         parent="dental_lab.menu_dental_lab_root"
         sequence="20"/>
 
