@@ -59,6 +59,7 @@ class DentalLabOrder(models.Model):
     total_wo_price = fields.Monetary(string="Subtotal",compute="_compute_amounts",store=True,groups="dental_lab.group_dental_lab_manager")
 
     invoice_id = fields.Many2one('account.move',string="Invoices",copy=False)
+    is_invoiced = fields.Boolean(string="Invoiced",compute="_compute_is_invoiced",store=True)
     barcode = fields.Char(string="Barcode", copy=False, readonly=True, index=True)
     barcode_image = fields.Binary(string="Barcode Image", compute='_compute_barcode_image')
 
@@ -180,6 +181,14 @@ class DentalLabOrder(models.Model):
             rec.price_total_wol = work_lines_sum
             rec.price_total_pmma = pmma_sum
             rec.total_wo_price = work_lines_sum + pmma_sum
+
+    @api.depends('invoice_id')
+    def _compute_is_invoiced(self):
+        for order in self:
+            order.is_invoiced = False
+            if order.invoice_id :
+                order.is_invoiced = True
+
 
     def _prepare_invoice_vals(self):
         self.ensure_one()

@@ -48,6 +48,10 @@
                     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-md-between gap-3 mb-3">
                         <div class="oe_title mb-0">
                             <h1 class="mb-0"><field name="name" readonly="1"/></h1>
+                            <div class="o_row">
+                                <label for="is_invoiced"/>
+                                <h3><field name="is_invoiced" widget="boolean_toggle" readonly="1"/></h3>
+                            </div>
                         </div>
                         <field name="stage_id" widget="dental_stage_stepper" class="ms-md-auto" invisible="state == 'draft'" readonly="state != 'in_progress'"/>
                     </div>
