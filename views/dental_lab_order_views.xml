@@ -6,6 +6,8 @@
         <field name="arch" type="xml">
             <list string="Dental Work Orders" decoration-success="state == 'done'" decoration-info="state == 'in_progress'" decoration-muted="state == 'cancel'">
                 <field name="currency_id" column_invisible="1"/>
+                <field name="is_invoiced" column_invisible="1"/>
+                <field name="invoice_id" column_invisible="1"/>
                 <field name="name"/>
                 <field name="ref" />
                 <field name="partner_id"/>
@@ -16,6 +18,7 @@
                 <field name="priority" widget="priority" optional="show"/>
                 <field name="total_wo_price" groups="dental_lab.group_dental_lab_manager"/>
                 <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'in_progress'" decoration-danger="state == 'cancel'"/>
+                <field name="invoice_state" widget="badge" decoration-success="invoice_id != False" decoration-danger="invoice_id == False"/>
             </list>
         </field>
     </record>
@@ -48,10 +51,12 @@
                     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-md-between gap-3 mb-3">
                         <div class="oe_title mb-0">
                             <h1 class="mb-0"><field name="name" readonly="1"/></h1>
-                            <div class="o_row">
-                                <label for="is_invoiced"/>
-                                <h3><field name="is_invoiced" widget="boolean_toggle" readonly="1"/></h3>
-                            </div>
+                            <span invisible="not is_invoiced" class="badge rounded-pill text-bg-success">
+                                Invoiced
+                            </span>
+                            <span invisible="is_invoiced" class="badge rounded-pill text-bg-danger">
+                                Not invoiced
+                            </span>
                         </div>
                         <field name="stage_id" widget="dental_stage_stepper" class="ms-md-auto" invisible="state == 'draft'" readonly="state != 'in_progress'"/>
                     </div>

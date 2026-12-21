@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0+e-20260131\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:32+0000\n"
-"PO-Revision-Date: 2026-12-17 15:32+0000\n"
+"POT-Creation-Date: 2026-12-21 09:43+0000\n"
+"PO-Revision-Date: 2026-12-21 09:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -237,6 +237,23 @@ msgid "<span class=\"o_stat_text\">Invoice</span>"
 msgstr "<span class=\"o_stat_text\">Facture</span>"
 
 #. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.view_dental_lab_order_form
+msgid ""
+"<span invisible=\"not is_invoiced\" class=\"badge rounded-pill text-bg-success\">\n"
+"                                Invoiced\n"
+"                            </span>\n"
+"                            <span invisible=\"is_invoiced\" class=\"badge rounded-pill text-bg-danger\">\n"
+"                                Not invoiced\n"
+"                            </span>"
+msgstr ""
+"<span invisible=\"not is_invoiced\" class=\"badge rounded-pill text-bg-success\">\n"
+"                                Facturé\n"
+"                            </span>\n"
+"                            <span invisible=\"is_invoiced\" class=\"badge rounded-pill text-bg-danger\">\n"
+"                                Non facturé\n"
+"                            </span>"
+
+#. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
 msgid "<span>Date:</span>"
 msgstr ""
@@ -414,8 +431,8 @@ msgstr "Nom du fichier join"
 
 #. module: dental_lab
 #: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
-msgid "Aucun versements n'est enregisté pour cette facture."
-msgstr ""
+msgid "No payment has been recorded for this invoice."
+msgstr "Aucun versements n'est enregisté pour cette facture."
 
 #. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__barcode
@@ -887,6 +904,17 @@ msgid "Invoice created: %s (grouped: %s)"
 msgstr "Facture créée : %s (regroupée : %s)"
 
 #. module: dental_lab
+#: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__invoice_state
+msgid "Invoice state"
+msgstr "Facturation"
+
+#. module: dental_lab
+#: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__is_invoiced
+#: model:ir.model.fields.selection,name:dental_lab.selection__dental_lab_order__invoice_state__invoiced
+msgid "Invoiced"
+msgstr "Facturé"
+
+#. module: dental_lab
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__invoice_id
 #: model_terms:ir.ui.view,arch_db:dental_lab.dental_lab_invoice_page
 #: model_terms:ir.ui.view,arch_db:dental_lab.dental_lab_invoices_list
@@ -1076,6 +1104,11 @@ msgstr "Aucune"
 #: model_terms:ir.ui.view,arch_db:dental_lab.portal_dental_order_form_fields
 msgid "Normal"
 msgstr ""
+
+#. module: dental_lab
+#: model:ir.model.fields.selection,name:dental_lab.selection__dental_lab_order__invoice_state__not_invoiced
+msgid "Not invoiced"
+msgstr "Non facturé"
 
 #. module: dental_lab
 #. odoo-python
@@ -1335,6 +1368,11 @@ msgstr "Quantité"
 #: model:ir.model.fields,field_description:dental_lab.field_dental_lab_order__rating_ids
 msgid "Ratings"
 msgstr "Évaluations"
+
+#. module: dental_lab
+#: model_terms:ir.ui.view,arch_db:dental_lab.report_dental_lab_invoice_document
+msgid "Ref"
+msgstr ""
 
 #. module: dental_lab
 #. odoo-python

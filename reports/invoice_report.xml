@@ -204,7 +204,7 @@
                     <t t-set="amount_paid" t-value="0"/>
                     <div class="dl_section_title">Payment tracking</div>
                     <div class="dl_empty" t-if="not o.reconciled_payment_ids">
-                        Aucun versement n'est enregistré pour cette facture.
+                        No payment has been recorded for this invoice.
                     </div>
                     <div class="row" name="payment_tracking" t-if="o.reconciled_payment_ids">
                         <div class="col-7">

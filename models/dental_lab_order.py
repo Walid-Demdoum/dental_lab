@@ -20,6 +20,9 @@ STATE_SELECTION_KANBAN_ORDER = [
     ('3.done', 'Done'),
     ('4.cancel', 'Cancelled')
 ]
+INVOICE_STATE_SELECTION = [
+    ('invoiced','Invoiced'),
+    ('not_invoiced','Not invoiced')]
 
 class DentalLabOrder(models.Model):
     _name = 'dental.lab.order'
@@ -60,6 +63,7 @@ class DentalLabOrder(models.Model):
 
     invoice_id = fields.Many2one('account.move',string="Invoices",copy=False)
     is_invoiced = fields.Boolean(string="Invoiced",compute="_compute_is_invoiced",store=True)
+    invoice_state = fields.Selection(string="Invoice state",selection=INVOICE_STATE_SELECTION,compute="_compute_invoice_state")
     barcode = fields.Char(string="Barcode", copy=False, readonly=True, index=True)
     barcode_image = fields.Binary(string="Barcode Image", compute='_compute_barcode_image')
 
@@ -186,8 +190,17 @@ class DentalLabOrder(models.Model):
     def _compute_is_invoiced(self):
         for order in self:
             order.is_invoiced = False
+            order.invoice_state = 'not_invoiced'
             if order.invoice_id :
                 order.is_invoiced = True
+                order.invoice_state = 'invoiced'
+
+    @api.depends('invoice_id')
+    def _compute_invoice_state(self):
+        for order in self:
+            order.invoice_state = 'not_invoiced'
+            if order.invoice_id :
+                order.invoice_state = 'invoiced'
 
 
     def _prepare_invoice_vals(self):
