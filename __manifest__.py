@@ -32,11 +32,13 @@
     'license': 'LGPL-3',
     'assets': {
         'web.assets_frontend': [
+            'dental_lab/static/src/odontogram/odontogram_data.js',
             'dental_lab/static/src/js/dental_lab_portal.js',
             'dental_lab/static/src/scss/portal.scss',
             'dental_lab/static/src/js/dental_lab_theme.js',
         ],
         'web.assets_backend': [
+            'dental_lab/static/src/odontogram/odontogram_data.js',
             'dental_lab/static/src/components/teeth_field.js',
             'dental_lab/static/src/components/teeth_field.xml',
             'dental_lab/static/src/components/teeth_field.scss',

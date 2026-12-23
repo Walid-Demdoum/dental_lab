@@ -1,20 +1,14 @@
+/** @odoo-module **/
 // dental_lab/static/src/js/dental_lab_portal.js
-var FDI_QUADRANTS = {
-    topLeft: [18, 17, 16, 15, 14, 13, 12, 11],
-    topRight: [21, 22, 23, 24, 25, 26, 27, 28],
-    bottomLeft: [48, 47, 46, 45, 44, 43, 42, 41],
-    bottomRight: [31, 32, 33, 34, 35, 36, 37, 38],
-};
+import {
+    CHART_HEIGHT,
+    CHART_WIDTH,
+    MIDLINE_X,
+    OCCLUSAL_Y,
+    TEETH,
+} from "@dental_lab/odontogram/odontogram_data";
 
 var SVG_NS = 'http://www.w3.org/2000/svg';
-var TOOTH_W = 34;
-var TOOTH_GAP = 6;
-var TOOTH_H = 58;
-var MIDLINE_GAP = 14;
-var ARCH_AMPLITUDE = 20;
-var CHART_HEIGHT = 300;
-var GAP_Y = CHART_HEIGHT / 2;
-var CHART_WIDTH = 2 * (8 * (TOOTH_W + TOOTH_GAP)) + MIDLINE_GAP + 40;
 
 var currentTeethInput = null;
 
@@ -26,55 +20,20 @@ function svgEl(tag, attrs) {
     return el;
 }
 
-function buildToothShape(flip) {
-    // flip = true  -> crown at bottom, root pointing up   (upper arch: crown faces the gap below it)
-    // flip = false -> crown at top, root pointing down    (lower arch: crown faces the gap above it)
-    var group = svgEl('g', { 'class': 'dental-tooth-shape' });
-    var crownH = TOOTH_H * 0.55;
-    var crownY = flip ? TOOTH_H - crownH : 0;
-    var crown = svgEl('rect', {
-        x: 2, y: crownY, width: TOOTH_W - 4, height: crownH, rx: 6, ry: 6,
+function buildTooth(tooth) {
+    var g = svgEl('g', { 'class': 'dental-tooth', 'data-tooth': tooth.key });
+    g.appendChild(svgEl('path', { d: tooth.path, transform: tooth.transform }));
+
+    var label = svgEl('text', {
+        x: tooth.labelX,
+        y: tooth.labelY,
+        'text-anchor': 'middle',
+        'dominant-baseline': 'central',
+        'class': 'dental-tooth-label',
     });
-    var rootBaseY = TOOTH_H / 2;
-    var rootTipY = flip ? 0 : TOOTH_H;
-    var root = svgEl('polygon', {
-        points: (TOOTH_W * 0.32) + ',' + rootBaseY + ' ' +
-                (TOOTH_W * 0.68) + ',' + rootBaseY + ' ' +
-                (TOOTH_W * 0.5) + ',' + rootTipY,
-    });
-    group.appendChild(root);
-    group.appendChild(crown);
-    return group;
-}
-
-function buildQuadrant(svg, numbers, sideSign, isUpper) {
-    var maxDx = numbers.length;
-    numbers.forEach(function (toothNumber, i) {
-        var dx = sideSign < 0 ? (maxDx - i) : (i + 1);
-        var slotX = sideSign < 0
-            ? (CHART_WIDTH / 2) - (MIDLINE_GAP / 2) - (dx - 1) * (TOOTH_W + TOOTH_GAP) - TOOTH_W
-            : (CHART_WIDTH / 2) + (MIDLINE_GAP / 2) + (dx - 1) * (TOOTH_W + TOOTH_GAP);
-        var offset = ARCH_AMPLITUDE * Math.pow(dx / maxDx, 2);
-        var topY = isUpper ? (GAP_Y - TOOTH_H - offset) : (GAP_Y + offset);
-
-        var g = svgEl('g', {
-            'class': 'dental-tooth',
-            'data-tooth': String(toothNumber),
-            transform: 'translate(' + slotX + ',' + topY + ')',
-        });
-        g.appendChild(buildToothShape(isUpper));
-
-        var label = svgEl('text', {
-            x: TOOTH_W / 2,
-            y: isUpper ? -6 : TOOTH_H + 14,
-            'text-anchor': 'middle',
-            'class': 'dental-tooth-label',
-        });
-        label.textContent = String(toothNumber);
-        g.appendChild(label);
-
-        svg.appendChild(g);
-    });
+    label.textContent = tooth.key;
+    g.appendChild(label);
+    return g;
 }
 
 function buildOdontogram(chart) {
@@ -86,16 +45,27 @@ function buildOdontogram(chart) {
         'class': 'dental-odontogram-svg',
     });
 
-    var midline = svgEl('line', {
-        x1: CHART_WIDTH / 2, y1: 10, x2: CHART_WIDTH / 2, y2: CHART_HEIGHT - 10,
+    svg.appendChild(svgEl('line', {
+        x1: MIDLINE_X, y1: 10, x2: MIDLINE_X, y2: CHART_HEIGHT - 10,
         'class': 'dental-midline-guide',
-    });
-    svg.appendChild(midline);
+    }));
+    svg.appendChild(svgEl('line', {
+        x1: 10, y1: OCCLUSAL_Y, x2: CHART_WIDTH - 10, y2: OCCLUSAL_Y,
+        'class': 'dental-midline-guide',
+    }));
 
-    buildQuadrant(svg, FDI_QUADRANTS.topLeft, -1, true);
-    buildQuadrant(svg, FDI_QUADRANTS.topRight, 1, true);
-    buildQuadrant(svg, FDI_QUADRANTS.bottomLeft, -1, false);
-    buildQuadrant(svg, FDI_QUADRANTS.bottomRight, 1, false);
+    // Patient's right is displayed on the left
+    [['R', 14, 'start'], ['L', CHART_WIDTH - 14, 'end']].forEach(function (side) {
+        var text = svgEl('text', {
+            x: side[1], y: OCCLUSAL_Y - 8, 'text-anchor': side[2], 'class': 'dental-side-label',
+        });
+        text.textContent = side[0];
+        svg.appendChild(text);
+    });
+
+    TEETH.forEach(function (tooth) {
+        svg.appendChild(buildTooth(tooth));
+    });
 
     chart.appendChild(svg);
     chart.dataset.built = '1';
@@ -103,7 +73,8 @@ function buildOdontogram(chart) {
 
 function getSelectedTeeth(chart) {
     return Array.prototype.slice.call(chart.querySelectorAll('.dental-tooth.active'))
-        .map(function (g) { return g.dataset.tooth; });
+        .map(function (g) { return g.dataset.tooth; })
+        .sort(function (a, b) { return Number(a) - Number(b); });
 }
 
 function updateSelectedPreview(chart, preview) {

@@ -19,16 +19,20 @@
             <div class="text-center">
                 <svg class="o_dental_odontogram" t-att-viewBox="'0 0 ' + chart.width + ' ' + chart.height">
                     <line class="o_dental_midline"
-                          t-att-x1="chart.width / 2" y1="10"
-                          t-att-x2="chart.width / 2" t-att-y2="chart.height - 10"/>
+                          t-att-x1="chart.midlineX" y1="10"
+                          t-att-x2="chart.midlineX" t-att-y2="chart.height - 10"/>
+                    <line class="o_dental_midline"
+                          x1="10" t-att-y1="chart.occlusalY"
+                          t-att-x2="chart.width - 10" t-att-y2="chart.occlusalY"/>
+                    <!-- Patient's right is displayed on the left -->
+                    <text class="o_dental_side" x="14" t-att-y="chart.occlusalY - 8">R</text>
+                    <text class="o_dental_side" text-anchor="end"
+                          t-att-x="chart.width - 14" t-att-y="chart.occlusalY - 8">L</text>
                     <g t-foreach="chart.teeth" t-as="tooth" t-key="tooth.key"
                        t-attf-class="o_dental_tooth #{isSelected(tooth.key) ? 'active' : ''}"
-                       t-att-transform="'translate(' + tooth.x + ',' + tooth.y + ')'"
                        t-on-click="() => this.toggle(tooth.key)">
-                        <polygon t-att-points="tooth.rootPoints"/>
-                        <rect x="2" t-att-y="tooth.crownY" t-att-width="tooth.crownW"
-                              t-att-height="tooth.crownH" rx="6" ry="6"/>
-                        <text class="o_dental_tooth_label" text-anchor="middle"
+                        <path t-att-d="tooth.path" t-att-transform="tooth.transform"/>
+                        <text class="o_dental_tooth_label" text-anchor="middle" dominant-baseline="central"
                               t-att-x="tooth.labelX" t-att-y="tooth.labelY" t-out="tooth.key"/>
                     </g>
                 </svg>
