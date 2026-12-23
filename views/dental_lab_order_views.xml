@@ -51,10 +51,10 @@
                     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-md-between gap-3 mb-3">
                         <div class="oe_title mb-0">
                             <h1 class="mb-0"><field name="name" readonly="1"/></h1>
-                            <span invisible="not is_invoiced" class="badge rounded-pill text-bg-success">
+                            <span groups="dental_lab.group_dental_lab_manager" invisible="not is_invoiced" class="badge rounded-pill text-bg-success">
                                 Invoiced
                             </span>
-                            <span invisible="is_invoiced" class="badge rounded-pill text-bg-danger">
+                            <span groups="dental_lab.group_dental_lab_manager" invisible="is_invoiced" class="badge rounded-pill text-bg-danger">
                                 Not invoiced
                             </span>
                         </div>
