@@ -300,9 +300,8 @@ class DentalLabOrder(models.Model):
         if not lines:
             raise UserError(_("There is nothing to invoice on the selected work orders."))
 
-        first_order_date = order[0].date_order
-        last_order_date = order[-1].date_order
-
+        first_order_date = orders[0].date_order
+        last_order_date = orders[-1].date_order
         invoice = self.env['account.move'].with_company(orders.company_id).create({
             'move_type': 'out_invoice',
             'partner_id': partner.id,
