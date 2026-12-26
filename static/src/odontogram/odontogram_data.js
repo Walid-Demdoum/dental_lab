@@ -75,3 +75,12 @@ export const TEETH = [
     { key: "47", path: PATHS[47], transform: "translate(14.00 487.19)", labelX: 50.2, labelY: 522.0 },
     { key: "48", path: PATHS[48], transform: "translate(16.32 421.74)", labelX: 47.0, labelY: 453.4 },
 ];
+// Opposing quadrant, same position: 1x <-> 4x and 2x <-> 3x.
+const OPPOSING_QUADRANT = { 1: "4", 4: "1", 2: "3", 3: "2" };
+
+// Antagonists of the selected teeth, excluding the selected ones. Visual hint only.
+export function getAntagonists(selected) {
+    return selected
+        .map((key) => OPPOSING_QUADRANT[key[0]] + key[1])
+        .filter((key) => !selected.includes(key));
+}

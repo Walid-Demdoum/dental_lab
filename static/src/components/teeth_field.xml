@@ -29,7 +29,7 @@
                     <text class="o_dental_side" text-anchor="end"
                           t-att-x="chart.width - 14" t-att-y="chart.occlusalY - 8">L</text>
                     <g t-foreach="chart.teeth" t-as="tooth" t-key="tooth.key"
-                       t-attf-class="o_dental_tooth #{isSelected(tooth.key) ? 'active' : ''}"
+                       t-att-class="toothClass(tooth.key)"
                        t-on-click="() => this.toggle(tooth.key)">
                         <path t-att-d="tooth.path" t-att-transform="tooth.transform"/>
                         <text class="o_dental_tooth_label" text-anchor="middle" dominant-baseline="central"

@@ -638,6 +638,10 @@ textarea.o_dl_input { min-height: 6rem; resize: vertical; }
         stroke: rgba(0, 0, 0, .35);
     }
 }
+.dental-tooth.antagonist path {
+    fill: #ffc107;
+    stroke: #b7791f;
+}
 .dental-tooth-label {
     font-size: 14px;
     fill: var(--dl-tooth-label);

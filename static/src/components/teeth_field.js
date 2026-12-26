@@ -11,6 +11,7 @@ import {
     MIDLINE_X,
     OCCLUSAL_Y,
     TEETH,
+    getAntagonists,
 } from "@dental_lab/odontogram/odontogram_data";
 
 function parseTeeth(value) {
@@ -56,6 +57,14 @@ export class OdontogramDialog extends Component {
 
     isSelected(key) {
         return this.state.selected.includes(key);
+    }
+
+    toothClass(key) {
+        if (this.isSelected(key)) {
+            return "o_dental_tooth active";
+        }
+        const isAntagonist = getAntagonists(this.state.selected).includes(key);
+        return isAntagonist ? "o_dental_tooth antagonist" : "o_dental_tooth";
     }
 
     toggle(key) {

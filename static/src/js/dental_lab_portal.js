@@ -6,6 +6,7 @@ import {
     MIDLINE_X,
     OCCLUSAL_Y,
     TEETH,
+    getAntagonists,
 } from "@dental_lab/odontogram/odontogram_data";
 
 var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -79,6 +80,10 @@ function getSelectedTeeth(chart) {
 
 function updateSelectedPreview(chart, preview) {
     var selected = getSelectedTeeth(chart);
+    var antagonists = getAntagonists(selected);
+    Array.prototype.slice.call(chart.querySelectorAll('.dental-tooth')).forEach(function (g) {
+        g.classList.toggle('antagonist', antagonists.indexOf(g.dataset.tooth) !== -1);
+    });
     preview.textContent = selected.length ? selected.join(', ') : 'None';
 }
 
