@@ -144,7 +144,8 @@
                                 <td><span t-field="order.patient_name"/></td>
                                 <td><span t-field="order.date_order"/></td>
                                 <td class="o_dl_col_num">
-                                    <span t-field="order.total_wo_price" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                    <span t-if="order.state == 'done'" t-field="order.total_wo_price" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                    <span t-else="" class="text-muted">—</span>
                                 </td>
                                 <td class="o_dl_col_center">
                                     <span t-attf-class="o_dl_pill o_dl_pill_#{order.state}">
@@ -506,6 +507,8 @@
                         </div>
                     </div>
 
+                    <!-- prices are only disclosed once the work order is Done -->
+                    <t t-set="show_prices" t-value="order.state == 'done'"/>
                     <t t-set="show_pmma" t-value="order.state in ('in_progress', 'done', 'cancel') and order.pmma_line_ids"/>
                     <div class="o_dl_notebook o_dl_card">
                         <ul class="nav o_dl_notebook_tabs flex-row flex-nowrap" role="tablist">
@@ -530,8 +533,8 @@
                                                 <th>Element Type</th>
                                                 <th>Description</th>
                                                 <th class="o_dl_col_num">Qty</th>
-                                                <th class="o_dl_col_num">Unit Price</th>
-                                                <th class="o_dl_col_num">Total</th>
+                                                <th t-if="show_prices" class="o_dl_col_num">Unit Price</th>
+                                                <th t-if="show_prices" class="o_dl_col_num">Total</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -540,10 +543,10 @@
                                                 <td><span t-field="line.product_tmpl_id"/></td>
                                                 <td><span t-field="line.description"/></td>
                                                 <td class="o_dl_col_num"><span t-field="line.quantity"/></td>
-                                                 <td class="o_dl_col_num">
+                                                 <td t-if="show_prices" class="o_dl_col_num">
                                                     <span t-field="line.unit_price" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
                                                 </td>
-                                                <td class="o_dl_col_num">
+                                                <td t-if="show_prices" class="o_dl_col_num">
                                                     <span t-field="line.total_price" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
                                                 </td>
                                             </tr>
@@ -564,8 +567,8 @@
                                                 <th class="o_dl_col_num">Qty</th>
                                                 <th>File</th>
                                                 <th class="o_dl_col_center">Status</th>
-                                                <th class="o_dl_col_num">Unit Price</th>
-                                                <th class="o_dl_col_num">Total</th>
+                                                <th t-if="show_prices" class="o_dl_col_num">Unit Price</th>
+                                                <th t-if="show_prices" class="o_dl_col_num">Total</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -584,10 +587,10 @@
                                                     <span t-field="pmma.state"
                                                         t-attf-class="o_dl_pill o_dl_pill_#{pmma.state}"/>
                                                 </td>
-                                                <td class="o_dl_col_num">
+                                                <td t-if="show_prices" class="o_dl_col_num">
                                                     <span t-field="pmma.unit_price" t-options="{'widget': 'monetary', 'display_currency': pmma.currency_id}"/>
                                                 </td>
-                                                <td class="o_dl_col_num">
+                                                <td t-if="show_prices" class="o_dl_col_num">
                                                     <span t-field="pmma.total_price" t-options="{'widget': 'monetary', 'display_currency': pmma.currency_id}"/>
                                                 </td>
                                             </tr>
@@ -597,7 +600,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="o_dl_group o_dl_group_single o_dl_totals">
+                    <div t-if="show_prices" class="o_dl_group o_dl_group_single o_dl_totals">
                         <div class="o_dl_inner_group o_dl_inner_group_wide">
                             <span class="o_form_label">Elements Total</span>
                             <div class="o_dl_value text-end">
