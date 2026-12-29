@@ -145,7 +145,15 @@
         <field name="name">dental.lab.order.kanban</field>
         <field name="model">dental.lab.order</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="state_kanban_order" class="o_kanban_small_column"  records_draggable="false" quick_create="false" >
+            <kanban default_group_by="state_kanban_order" class="o_kanban_small_column"  
+                    records_draggable="false" 
+                    quick_create="false" 
+                    create="false" 
+                    edit="fasle" 
+                    delete="false" 
+                    group_create="false" 
+                    group_edit="false" 
+                    group_delete="false">
                 <field name="state"/>
                 <field name="priority"/>
                 <templates>
