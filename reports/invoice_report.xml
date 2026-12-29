@@ -191,6 +191,46 @@
                                         </td>
                                     </tr>
                                 </t>
+                                <t t-foreach="order.pmma_line_ids.filtered(lambda pmma: pmma.state == 'validated')" t-as="pmma">
+                                    <tr t-att-class="'dl_zebra' if count % 2 == 0 else ''">
+                                        <td class="dl_c">
+                                            <t t-out="count"/>
+                                            <t t-set="count" t-value="count + 1"/>
+                                        </td>
+
+                                        <td>
+                                            <span t-field="order.patient_name"/>
+                                        </td>
+
+                                        <td class="dl_c">
+                                            <span t-field="pmma.date"
+                                                t-options="{'widget': 'date', 'format': 'dd/MM/yyyy'}"/>
+                                        </td>
+
+                                        <td class="dl_c">
+                                            <span t-field="order.ref"/>
+                                        </td>
+
+                                        <td>
+                                            <strong>PMMA</strong>
+                                            <t t-if="pmma.description">
+                                                - <span t-field="pmma.description"/>
+                                            </t>
+                                        </td>
+
+                                        <td class="dl_r">
+                                            <span t-field="pmma.unit_price"/>
+                                        </td>
+
+                                        <td class="dl_c">
+                                            <span t-field="pmma.qty"/>
+                                        </td>
+
+                                        <td class="dl_r">
+                                            <span t-field="pmma.total_price"/>
+                                        </td>
+                                    </tr>
+                                </t>
                             </t>
                             <tr class="dl_total">
                                 <td colspan="7" class="dl_r">Total</td>
