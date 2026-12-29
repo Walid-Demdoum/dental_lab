@@ -6,6 +6,8 @@ from odoo.tools import consteq, hmac as hmac_tool
 
 import time
 import base64
+import logging
+
 
 EXOCAD_TOKEN_TTL = 15 * 60  # seconds
 EXOCAD_SCOPE = 'dental_lab_exocad'
@@ -325,6 +327,48 @@ class DentalLabOrder(models.Model):
         if self.env.user.has_group('dental_lab.group_dental_lab_manager'):
             return partner.name or ''
         return partner.anon_code or ''
+
+    #Auto invoicing 
+    @api.model
+    def _cron_create_monthly_grouped_invoices(self):
+        domain = [('state','=','done'),('invoice_id','=',False)]
+        orders = self.sudo().search(domain,order='partner_id,id')
+
+        if not orders:
+            logging.info("===========\n Monthly dental invoicing: no eligible work orders found.")
+            return
+        grouped_orders= {}
+
+        for order in orders:
+            key = (order.partner_id,order.company_id.id,order.currency_id.id)
+            grouped_orders.setdefault(key,self.browse())
+            grouped_orders[key] |= order
+        
+        for key,dentist_orders in grouped_orders.items():
+            dentist = dentist_orders[0].partner_id
+            try:
+                # Each dentist's invoice is processed independently.
+                with self.env.cr.savepoint():
+                    dentist_orders.action_create_grouped_invoice()
+                    invoice = dentist_orders[0].invoice_id
+
+                    if not invoice:
+                        raise UserError(_("No invoice was generated for %s.", dentist.name))
+
+                    # Automatically validate and post the customer invoice.
+                    invoice.with_company(dentist_orders[0].company_id).action_post()
+
+                    logging.info("Monthly invoicing: invoice %s posted for dentist %s. %s work orders included.",
+                        invoice.name,
+                        dentist.display_name,
+                        len(dentist_orders),
+                    )
+            except Exception:
+                logging.exception(
+                    "Monthly invoicing failed for dentist %s (group key: %s).",
+                    dentist.display_name,
+                    key,
+                )
 
     # ------------------------------------------------------------------
     # exocad integration

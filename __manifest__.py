@@ -16,6 +16,7 @@
         'security/ir.model.access.csv',
         'data/dental_lab_sequence.xml',
         'data/dental_lab_stage_data.xml',
+        'data/ir_cron.xml',
         'views/dental_lab_order_views.xml',
         'views/dental_lab_stage_views.xml',
         'views/dental_lab_menus.xml',
